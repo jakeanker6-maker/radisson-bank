@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 205 205" style="enable-background:new 0 0 205 205;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#F2F1F6;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-miterlimit:10;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st3{fill:#037dff;stroke:#037dff;stroke-linejoin:round;}
+</style>
+<g id="Group_17149" transform="translate(-123 -221.794)">
+	<g id="dimension_icon_2" transform="translate(-300 -134.206)">
+		<g id="icon_box" transform="translate(-34 65)">
+			<path id="Rectangle_3717" class="st0" d="M467.2,291.4h185c5.5,0,10,4.5,10,10v185c0,5.5-4.5,10-10,10h-185c-5.5,0-10-4.5-10-10
+				v-185C457.2,295.9,461.7,291.4,467.2,291.4z"/>
+		</g>
+	</g>
+	<g id="Group_16782" transform="translate(191.53 286.908)">
+		<path id="Path_9707" class="st1" d="M11.9,34.8H3.5c-8.9-0.4-16.4,6.6-16.8,15.5S-6.8,66.7,2.1,67c0.3,0,0.7,0,1,0h76.8"/>
+		<path id="Path_9708" class="st1" d="M-8.3,0.8h73.7C74.4,0.8,81.8,8,81.9,17c-0.1,9-7.5,16.2-16.5,16.1h-7.6"/>
+		<path id="Path_9709" class="st2" d="M71.4,76.3l8.7-9.2l-8.7-9.2"/>
+		<path id="Path_9710" class="st2" d="M-0.9-7.7l-8.3,8.8l8.3,8.8"/>
+		<g id="Group_14515">
+			<path id="Path_9711" class="st2" d="M53.7,22.1c6.8,10.4,3.9,24.3-6.5,31.1s-24.3,3.9-31.1-6.5s-3.9-24.3,6.5-31.1
+				c8.4-5.5,19.5-4.8,27.1,1.8"/>
+			<path id="Union_201" class="st3" d="M34.4,46v-2.5h-3.5c-2.3,0.1-4.3-1.7-4.4-4.1c0-0.5,0.5-0.9,1-0.8c0.4,0,0.8,0.4,0.8,0.8
+				c0.1,1.4,1.2,2.5,2.7,2.5h3.5v-7.4h-3.5c-2.3,0.1-4.3-1.7-4.4-4.1V28c0.1-2.3,2.1-4.2,4.4-4.1h3.5v-2.5c0.1-0.5,0.5-0.8,1-0.8
+				c0.4,0.1,0.7,0.4,0.8,0.8v2.5h3.5c2.3-0.1,4.3,1.7,4.4,4.1c-0.1,0.5-0.5,0.8-1,0.8c-0.4-0.1-0.7-0.4-0.8-0.8
+				c-0.1-1.4-1.2-2.5-2.7-2.5h-3.5v7.4h3.5c2.3-0.1,4.3,1.7,4.4,4.1v2.5c-0.1,2.3-2.1,4.2-4.4,4.1h-3.5V46c-0.1,0.5-0.5,0.8-1,0.8
+				C34.8,46.7,34.4,46.4,34.4,46L34.4,46z M39.7,41.9c1.4,0,2.6-1,2.7-2.5V37c-0.1-1.4-1.2-2.5-2.7-2.5h-3.5v7.4L39.7,41.9z
+				 M28.2,28v2.5c0.1,1.4,1.2,2.5,2.7,2.5h3.5v-7.4h-3.5C29.4,25.5,28.3,26.6,28.2,28z"/>
+		</g>
+	</g>
+</g>
+</svg>

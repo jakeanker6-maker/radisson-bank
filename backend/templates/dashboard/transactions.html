@@ -1,0 +1,263 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truisttransactions-page">
+    <!-- Page Header -->
+    <div class="-truistpage-header">
+        <h1>Transaction History</h1>
+        <p>View and analyze your spending patterns</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="-truisttab-navigation">
+        <button class="-truisttab-btn active" data-tab="list">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 3h18v18H3V3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M3 15h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>List View</span>
+        </button>
+        <button class="-truisttab-btn" data-tab="charts">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 20V10M12 20V4M6 20v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Charts</span>
+        </button>
+        <button class="-truisttab-btn" data-tab="analytics">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 21H3V3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Analytics</span>
+        </button>
+    </div>
+
+    <!-- Tab Content Container -->
+    <div class="-truisttab-content">
+        <!-- LIST VIEW -->
+        <div class="-truisttab-panel active" id="-truistlist-view">
+            <div class="-truistlist-layout">
+                <!-- Filters Sidebar -->
+                <aside class="-truistfilters-sidebar">
+                    <h3>Filters</h3>
+                    <form id="-truistfilters-form">
+                        <div class="-truistfilter-group">
+                            <label for="filter-date-start">Start Date</label>
+                            <input type="date" id="-truistfilter-date-start" name="start_date">
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-date-end">End Date</label>
+                            <input type="date" id="-truistfilter-date-end" name="end_date">
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-account">Account</label>
+                            <select id="-truistfilter-account" name="account_id">
+                                <option value="">All Accounts</option>
+                                {% for account in accounts %}
+                                <option value="{{ account.id }}">{{ account.type }} ({{ account.accountNumber }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-category">Category</label>
+                            <select id="-truistfilter-category" name="category">
+                                <option value="">All Categories</option>
+                                <option value="income">Income</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="groceries">Groceries</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="dining">Dining</option>
+                                <option value="travel">Travel</option>
+                                <option value="bills">Bills</option>
+                                <option value="transfer">Transfer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-amount-min">Min Amount</label>
+                            <input type="number" id="-truistfilter-amount-min" name="min_amount" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-amount-max">Max Amount</label>
+                            <input type="number" id="-truistfilter-amount-max" name="max_amount" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-search">Search</label>
+                            <input type="text" id="-truistfilter-search" name="search" placeholder="Description or merchant">
+                        </div>
+                        <div class="-truistfilter-group">
+                            <label for="filter-sort">Sort By</label>
+                            <select id="-truistfilter-sort" name="sort">
+                                <option value="date_desc">Newest First</option>
+                                <option value="date_asc">Oldest First</option>
+                                <option value="amount_desc">Highest Amount</option>
+                                <option value="amount_asc">Lowest Amount</option>
+                            </select>
+                        </div>
+                        <div class="-truistfilter-actions">
+                            <button type="submit" class="-truistapply-btn">Apply Filters</button>
+                            <button type="button" class="-truistclear-btn" onclick="clearFilters()">Clear</button>
+                        </div>
+                    </form>
+                </aside>
+
+                <!-- Transactions Table -->
+                <div class="-truisttransactions-container">
+                    <div class="-truisttable-header">
+                        <span class="-truistresults-count" id="-truistresults-count">Loading...</span>
+                    </div>
+                    <div class="-truisttransactions-table-wrapper">
+                        <table class="-truisttransactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Account</th>
+                                    <th class="-truisttext-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="-truisttransactions-body">
+                                <tr class="-truistloading-row">
+                                    <td colspan="5" class="-truistloading-cell">Loading transactions...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="-truistpagination" id="-truistpagination"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHARTS VIEW -->
+        <div class="-truisttab-panel" id="-truistcharts-view">
+            <div class="-truistcharts-layout">
+                <!-- Date Range Selector -->
+                <div class="-truistchart-controls">
+                    <div class="-truistdate-range-selector">
+                        <button class="-truistrange-btn active" data-range="30">Last 30 Days</button>
+                        <button class="-truistrange-btn" data-range="90">Last 90 Days</button>
+                        <button class="-truistrange-btn" data-range="365">Last Year</button>
+                        <button class="-truistrange-btn" data-range="custom">Custom Range</button>
+                    </div>
+                    <div class="-truistcustom-range-inputs" id="-truistcustom-range" style="display: none;">
+                        <input type="date" id="-truistchart-start-date">
+                        <span>to</span>
+                        <input type="date" id="-truistchart-end-date">
+                        <button class="-truistapply-range-btn" onclick="applyCustomRange()">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="-truistcharts-grid">
+                    <!-- Spending by Category (Pie Chart) -->
+                    <div class="-truistchart-card">
+                        <h3>Spending by Category</h3>
+                        <div class="-truistchart-container">
+                            <canvas id="-truistcategory-pie-chart"></canvas>
+                        </div>
+                        <div class="-truistchart-legend" id="-truistcategory-legend"></div>
+                    </div>
+
+                    <!-- Monthly Trends (Bar Chart) -->
+                    <div class="-truistchart-card wide">
+                        <h3>Monthly Trends</h3>
+                        <div class="-truistchart-container">
+                            <canvas id="-truistmonthly-bar-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Income vs Expenses (Stacked Bar) -->
+                    <div class="-truistchart-card wide">
+                        <h3>Income vs Expenses</h3>
+                        <div class="-truistchart-container">
+                            <canvas id="-truistincome-expense-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANALYTICS VIEW -->
+        <div class="-truisttab-panel" id="-truistanalytics-view">
+            <div class="-truistanalytics-grid">
+                <!-- Summary Cards -->
+                <div class="-truistanalytics-summary">
+                    <div class="-truistsummary-card">
+                        <div class="-truistsummary-icon income">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <div class="-truistsummary-content">
+                            <span class="-truistsummary-label">Total Income (90 days)</span>
+                            <span class="-truistsummary-value" id="-truisttotal-income">--</span>
+                        </div>
+                    </div>
+                    <div class="-truistsummary-card">
+                        <div class="-truistsummary-icon expenses">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 22V2M7 9H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <div class="-truistsummary-content">
+                            <span class="-truistsummary-label">Total Expenses (90 days)</span>
+                            <span class="-truistsummary-value" id="-truisttotal-expenses">--</span>
+                        </div>
+                    </div>
+                    <div class="-truistsummary-card">
+                        <div class="-truistsummary-icon average">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <div class="-truistsummary-content">
+                            <span class="-truistsummary-label">Avg Daily Spending</span>
+                            <span class="-truistsummary-value" id="-truistavg-daily-spending">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Spending Categories -->
+                <div class="-truistanalytics-card">
+                    <h3>Top Spending Categories</h3>
+                    <div class="-truistbar-chart-container" id="-truisttop-categories-chart">
+                        <div class="-truistloading-placeholder">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Top Merchants -->
+                <div class="-truistanalytics-card">
+                    <h3>Top Merchants</h3>
+                    <div class="-truistmerchants-list" id="-truisttop-merchants-list">
+                        <div class="-truistloading-placeholder">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Budget vs Actual -->
+                <div class="-truistanalytics-card">
+                    <h3>Budget vs Actual</h3>
+                    <div class="-truistbudget-progress" id="-truistbudget-progress">
+                        <div class="-truistbudget-header">
+                            <span>Monthly Budget</span>
+                            <span id="-truistbudget-amount">$2,000</span>
+                        </div>
+                        <div class="-truistprogress-bar-container">
+                            <div class="-truistprogress-bar" id="-truistbudget-bar">
+                                <div class="-truistprogress-fill" id="-truistbudget-fill"></div>
+                            </div>
+                        </div>
+                        <div class="-truistbudget-details">
+                            <span>Spent: <strong id="-truistbudget-spent">--</strong></span>
+                            <span>Remaining: <strong id="-truistbudget-remaining">--</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay Template -->
+<template id="-truisttransaction-row-template">
+    <tr class="-truisttransaction-row">
+        <td class="-truisttxn-date"></td>
+        <td class="-truisttxn-description">
+            <span class="-truistdescription-text"></span>
+            <span class="-truistmerchant-name"></span>
+        </td>
+        <td class="-truisttxn-category">
+            <span class="-truistcategory-badge"></span>
+        </td>
+        <td class="-truisttxn-account"></td>
+        <td class="-truisttxn-amount text-right"></td>
+    </tr>
+</template>
+{% endblock %}

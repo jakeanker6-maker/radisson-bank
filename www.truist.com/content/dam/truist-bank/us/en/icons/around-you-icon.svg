@@ -1,0 +1,28 @@
+<svg class="around-you-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2.001;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-miterlimit:10;}
+	.st3{fill:none;stroke:#037dff;stroke-width:2;}
+</style>
+<g id="Group_16745" transform="translate(-91.552 -89.381)">
+	<g id="Group_16743">
+		<g id="Group_14538">
+			<g id="Group_14525">
+				<path id="Path_9711" class="st0" d="M102.6,128.4c-3.9-12,2.7-24.8,14.7-28.7c7.6-2.4,15.9-0.8,21.9,4.5"/>
+			</g>
+			<path id="Path_9729" class="st1" d="M132.4,106.8l8.3-1.4l-0.9-8.3"/>
+			<g id="Group_14537">
+				<path id="Path_9711-2" class="st0" d="M147.4,118.3c2.4,12.3-5.6,24.3-18,26.7c-6.9,1.4-14-0.5-19.3-5.1"/>
+			</g>
+			<path id="Path_10340" class="st1" d="M117,137.3l-8.3,1.4l0.9,8.3"/>
+		</g>
+	</g>
+	<g id="Group_16744">
+		<path id="Path_9618" class="st2" d="M125.1,121.3c3,0,5.5-2.5,5.5-5.5s-2.5-5.5-5.5-5.5c-3,0-5.5,2.5-5.5,5.5l0,0l0,0
+			C119.6,118.8,122.1,121.3,125.1,121.3z"/>
+		<path id="Path_12010" class="st3" d="M125.4,121.6c5.3,0,9.7,3.6,9.7,8.1s-19.4,4.5-19.4,0S120.1,121.6,125.4,121.6z"/>
+	</g>
+</g>
+</svg>

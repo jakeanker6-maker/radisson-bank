@@ -1,0 +1,28 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Digital Banking</h1>
+    <p class="-truistview-description">Online and mobile banking tools for managing your accounts anywhere.</p>
+</div>
+
+<div class="-truistservices-grid">
+    {% for service in services.digital %}
+    <div class="-truistservice-card">
+        <div class="-truistservice-icon">
+            {% if service.icon == 'globe' %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% elif service.icon == 'smartphone' %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 18h.01" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% elif service.icon == 'receipt' %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2-3-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% endif %}
+        </div>
+        <h3>{{ service.name }}</h3>
+        <a href="{{ service.link }}" class="-truistservice-link">Access</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

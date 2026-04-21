@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <g id="online-payroll-icon" transform="translate(-558 -3163)">
+    <g id="Group_18226" data-name="Group 18226" transform="translate(435 2941.205)">
+      <g id="dimension_icon_2" data-name="dimension icon 2" transform="translate(123 221.795)">
+        <g id="icon_box" data-name="icon box">
+          <rect id="Rectangle_3717" data-name="Rectangle 3717" width="180" height="180" rx="10" fill="#f2f1f6"/>
+        </g>
+      </g>
+    </g>
+    <g id="Group_18229" data-name="Group 18229" transform="translate(-5286 -2717)">
+      <g id="Group_14529" data-name="Group 14529" transform="translate(5904.03 5972.802)">
+        <path id="Path_11979" data-name="Path 11979" d="M119.556,105.1H61.193V76.411h58.363v24.2" transform="translate(-61.193 -76.411)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <line id="Line_134" data-name="Line 134" y1="0.111" x2="6.291" transform="translate(7.821 7.249)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_11980" data-name="Path 11980" d="M70.489,103.881a10.034,10.034,0,0,1,1.653-3.734c1.229.9,1.757,2.746,3.231,3.136a3.651,3.651,0,0,0,1.963-.189,19.875,19.875,0,0,0,2.769-1.086,1.353,1.353,0,0,1,.993-.2,2.8,2.8,0,0,1,.512.327c.609.387,1.391.154,2.108.116a11.353,11.353,0,0,1,3.874,1.017c3.056.981,6.363.53,9.543.069" transform="translate(-62.285 -81.578)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+      <g id="Group_16937" data-name="Group 16937" transform="translate(5904.03 5937.357)">
+        <path id="Ellipse_17" data-name="Ellipse 17" d="M96.708,105.813c-3.643,0-5.874-2.955-5.874-6.6a6.6,6.6,0,0,1,8.9-6.18" transform="translate(-85.063 -83.2)" fill="none" stroke="#037dff" stroke-linecap="square" stroke-width="2"/>
+        <path id="Path_10393" data-name="Path 10393" d="M92.586,110.726c-10.659,1.668-9.656,12.845-9.656,12.845h5.28" transform="translate(-82.905 -88.126)" fill="none" stroke="#037dff" stroke-linecap="square" stroke-width="2"/>
+        <path id="Path_10393-2" data-name="Path 10393-2" d="M93.087,127.38" transform="translate(-81.188 -101.392)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+        <path id="Path_10393-3" data-name="Path 10393-3" d="M102.071,109.8" transform="translate(-83.632 -96.61)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+        <path id="Path_10393-4" data-name="Path 10393-4" d="M88.819,113.414" transform="translate(-80.026 -97.592)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+        <circle id="Ellipse_17-2" data-name="Ellipse 17-2" cx="8.786" cy="8.786" r="8.786" transform="translate(20.313 0)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+        <path id="Ellipse_17-3" data-name="Ellipse 17-3" d="M130.773,105.883c3.644,0,5.876-2.954,5.876-6.6a6.6,6.6,0,0,0-8.9-6.183" transform="translate(-84.222 -83.274)" fill="none" stroke="#037dff" stroke-linecap="square" stroke-width="2"/>
+        <path id="Path_10393-5" data-name="Path 10393-5" d="M134.6,110.8c10.66,1.667,9.656,12.845,9.656,12.845h-3.112" transform="translate(-86.088 -88.203)" fill="none" stroke="#037dff" stroke-linecap="square" stroke-width="2"/>
+        <g id="Group_16939" data-name="Group 16939" transform="translate(12.401 17.571)">
+          <path id="Path_10393-6" data-name="Path 10393-6" d="M121.391,118.393s-3.258-2.813-10.823-2.6C91.608,115.209,93.859,132.9,93.859,132.9" transform="translate(-93.776 -115.778)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+          <path id="Path_10393-7" data-name="Path 10393-7" d="M101.718,118.393s3.258-2.813,10.823-2.6C131.5,115.209,129.25,132.9,129.25,132.9" transform="translate(-95.937 -115.778)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+        </g>
+      </g>
+      <line id="Line_2810" data-name="Line 2810" x2="54.71" transform="translate(5905.773 6006.427)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

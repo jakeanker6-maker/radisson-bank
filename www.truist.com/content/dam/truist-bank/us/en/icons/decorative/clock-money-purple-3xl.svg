@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="clock-money" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linejoin:round;}
+</style>
+<path class="st0" d="M18.0882,46.7c0-5.4-13.6-5.9-12.3,1.4c0.5,2.5,3,3,6.1,3.6s5.7,1,6.2,3.4c1.2,7.2-12.3,6.8-12.3,1.4"/>
+<line class="st0" x1="11.9882" y1="39.2" x2="11.9882" y2="42.6"/>
+<line class="st0" x1="11.9882" y1="60.6" x2="11.9882" y2="64"/>
+<path class="st1" d="M32,14.0486V31.714l8.3275,8.3275"/>
+<path class="st0" d="M24.2193,62.0155C26.7057,62.6581,29.3131,63,32.0004,63C49.1219,63,63,49.1219,63,32.0004
+	c0-11.494-6.2557-21.5265-15.548-26.8795"/>
+<path class="st0" d="M40.0173,2.0469C37.4594,1.3641,34.7729,1,32.0004,1C14.8789,1,1,14.8798,1,32.0004
+	c0,3.0076,0.4283,5.9151,1.2271,8.6649"/>
+<path class="st2" d="M1,32h5.3913"/>
+<path class="st2" d="M57.6087,32H63"/>
+<path class="st2" d="M32,1v5.3913"/>
+<path class="st2" d="M32,57.6087V63"/>
+</svg>

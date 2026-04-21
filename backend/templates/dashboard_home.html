@@ -1,0 +1,106 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<section class="-truistwelcome-banner">
+    <div class="-truistwelcome-text">
+        <h1>Welcome back, {{ user.firstName }}!</h1>
+        <p>Member since {{ user.memberSince }}</p>
+    </div>
+    <div class="-truistquick-actions">
+        <a href="/open-account" class="-truistaction-btn primary">Open New Account</a>
+        <a href="/transfer" class="-truistaction-btn secondary">Transfer Money</a>
+    </div>
+</section>
+
+<!-- Account Summary Cards -->
+<section class="-truistaccounts-section">
+    <div class="-truistsection-header">
+        <h2>Your Accounts</h2>
+        <button class="-truistbalance-toggle" onclick="toggleBalances()" title="Toggle balance visibility">
+            <svg class="-truisteye-icon" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <svg class="-truisteye-off-icon" viewBox="0 0 24 24" width="20" height="20" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.06 3.26" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M1 1l22 22" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+    </div>
+    <div class="-truistaccounts-grid">
+        {% for account in accounts %}
+        <div class="-truistaccount-card" data-account-id="-truist{{ account.id }}">
+            <div class="-truistcard-loader skeleton-loader"></div>
+            <div class="-truistcard-content">
+                <div class="-truistaccount-type">{{ account.type }}</div>
+                <div class="-truistaccount-number">{{ account.accountNumber }}</div>
+                <div class="-truistaccount-balance">
+                    <span class="-truistbalance-label">Current Balance</span>
+                    <span class="-truistbalance-value" data-balance="{{ account.balance }}">${{ "{:,.2f}".format(account.balance) }}</span>
+                </div>
+                {% if account.creditLimit %}
+                <div class="-truistcredit-info">
+                    <span class="-truistcredit-used" data-credit-used="{{ account.balance }}" data-credit-limit="{{ account.creditLimit }}">${{ account.balance }} / ${{ account.creditLimit }}</span>
+                    <div class="-truistcredit-bar"><div class="-truistcredit-used-bar" style="width: {{ (account.balance/account.creditLimit)*100 }}%"></div></div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Activity & Alerts Grid -->
+<div class="-truistcontent-grid">
+    <!-- Recent Transactions -->
+    <section class="-truisttransactions-section">
+        <div class="-truistsection-header">
+            <h2>Recent Activity</h2>
+            <a href="/activity" class="-truistview-all">View All</a>
+        </div>
+        <div class="-truisttransactions-list">
+            {% for txn in transactions %}
+            <div class="-truisttransaction-item">
+                <div class="-truisttxn-loader skeleton-loader"></div>
+                <div class="-truisttxn-content">
+                    <div class="-truisttxn-info">
+                        <div class="-truisttxn-description">{{ txn.description }}</div>
+                        <div class="-truisttxn-date">{{ txn.date }}</div>
+                    </div>
+                    <div class="-truisttxn-amount {% if txn.amount > 0 %}positive{% else %}negative{% endif %}">
+                        {{ "{:+.2f}".format(txn.amount) if txn.amount > 0 else "{:+.2f}".format(txn.amount) }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Alerts & Notifications -->
+    <section class="-truistalerts-section">
+        <div class="-truistsection-header">
+            <h2>Messages & Alerts</h2>
+            <button class="-truistmark-read">Mark All Read</button>
+        </div>
+        <div class="-truistalerts-list">
+            {% for alert in alerts %}
+            <div class="-truistalert-item {{ alert.type }}">
+                <div class="-truistalert-loader skeleton-loader"></div>
+                <div class="-truistalert-content">
+                    <div class="-truistalert-title">{{ alert.title }}</div>
+                    <div class="-truistalert-message">{{ alert.message }}</div>
+                    <div class="-truistalert-date">{{ alert.date }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<!-- Service Panel (for detail views) -->
+<div id="-truistservice-panel" class="-truistservice-panel">
+    <button class="-truistback-btn" onclick="showDashboard()">← Back to Overview</button>
+    <div id="-truistpanel-content"></div>
+</div>
+{% endblock %}

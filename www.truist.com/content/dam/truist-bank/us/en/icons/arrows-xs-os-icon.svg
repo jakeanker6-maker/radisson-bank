@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 65 65">
+  <g id="icon-i-and-r-select-investment-solutions-v2" transform="translate(-879 -6791)">
+    <rect id="Rectangle_5364" data-name="Rectangle 5364" width="65" height="65" transform="translate(879 6791)" fill="#ffd8d8" opacity="0.002"/>
+    <g id="Group_16748" data-name="Group 16748" transform="translate(796.027 6708.513)">
+      <circle id="Ellipse_489" data-name="Ellipse 489" cx="5.682" cy="5.682" r="5.682" transform="translate(101.73 90.488)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      <circle id="Ellipse_490" data-name="Ellipse 490" cx="5.682" cy="5.682" r="5.682" transform="translate(103.99 128.897)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      <g id="Group_16746" data-name="Group 16746" transform="translate(134.822 103.53)">
+        <line id="Line_2330" data-name="Line 2330" x2="11.325" y2="11.325" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+        <line id="Line_2331" data-name="Line 2331" x1="11.325" y2="11.325" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+      <g id="Group_16749" data-name="Group 16749" transform="translate(83.973 111.092)">
+        <line id="Line_2330-2" data-name="Line 2330-2" x2="11.325" y2="11.325" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+        <line id="Line_2331-2" data-name="Line 2331-2" x1="11.325" y2="11.325" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+      <g id="Group_16747" data-name="Group 16747" transform="translate(111.6 107.389)">
+        <path id="Path_12011" data-name="Path 12011" d="M147.261,134.927a54.093,54.093,0,0,1-32.9-27.311" transform="translate(-111.888 -107.616)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+        <path id="Path_12012" data-name="Path 12012" d="M111.888,117.057l2.254-9.136,10.127,1.6" transform="translate(-111.888 -107.616)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

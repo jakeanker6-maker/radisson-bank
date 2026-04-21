@@ -1,0 +1,115 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Admin Dashboard Header -->
+<section class="-truistwelcome-banner">
+    <div class="-truistwelcome-text">
+        <h1>Admin Dashboard</h1>
+        <p>System overview and management</p>
+    </div>
+</section>
+
+<!-- Stats Grid -->
+<section class="-truiststats-grid">
+    <div class="-truiststat-card">
+        <div class="-truiststat-icon users-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="-truiststat-content">
+            <div class="-truiststat-value">{{ stats.users.total }}</div>
+            <div class="-truiststat-label">Total Users</div>
+        </div>
+    </div>
+
+    <div class="-truiststat-card">
+        <div class="-truiststat-icon active-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M22 4L12 14.01l-3-3" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="-truiststat-content">
+            <div class="-truiststat-value">{{ stats.users.active }}</div>
+            <div class="-truiststat-label">Active Users</div>
+        </div>
+    </div>
+
+    <div class="-truiststat-card">
+        <div class="-truiststat-icon accounts-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="-truiststat-content">
+            <div class="-truiststat-value">{{ stats.accounts.total }}</div>
+            <div class="-truiststat-label">Total Accounts</div>
+        </div>
+    </div>
+
+    <div class="-truiststat-card">
+        <div class="-truiststat-icon balance-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="-truiststat-content">
+            <div class="-truiststat-value">${{ "{:,.0f}".format(total_balance) }}</div>
+            <div class="-truiststat-label">Total Balance</div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="-truistquick-links-section">
+    <h2>Quick Actions</h2>
+    <div class="-truistquick-links-grid">
+        <a href="/admin/users" class="-truistquick-link-card">
+            <div class="-truistlink-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32">
+                    <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="-truistlink-text">
+                <h3>Manage Users</h3>
+                <p>View, create, edit, or deactivate user accounts</p>
+            </div>
+        </a>
+
+        <a href="/admin/accounts" class="-truistquick-link-card">
+            <div class="-truistlink-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32">
+                    <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="-truistlink-text">
+                <h3>Manage Accounts</h3>
+                <p>View accounts, update balances, seed transactions</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Additional Stats -->
+<section class="-truistadditional-stats">
+    <div class="-truiststat-row">
+        <div class="-truiststat-item">
+            <span class="-truiststat-item-label">Total Transactions:</span>
+            <span class="-truiststat-item-value">{{ stats.transactions.total }}</span>
+        </div>
+        <div class="-truiststat-item">
+            <span class="-truiststat-item-label">Transactions (Last 7 Days):</span>
+            <span class="-truiststat-item-value">{{ stats.transactions.recent_7_days }}</span>
+        </div>
+        <div class="-truiststat-item">
+            <span class="-truiststat-item-label">Pending Applications:</span>
+            <span class="-truiststat-item-value">{{ stats.applications.pending }}</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 65 65">
+  <g id="icon-cfl-wealth-philanthropy-v2" transform="translate(-874 -6787)">
+    <rect id="Rectangle_5364" data-name="Rectangle 5364" width="65" height="65" transform="translate(874 6787)" fill="#ffd8d8" opacity="0.002"/>
+    <g id="Group_17514" data-name="Group 17514" transform="translate(-5.263 6689.258)">
+      <path id="Path_12432" data-name="Path 12432" d="M889.341,153.01a27.446,27.446,0,0,1-3.481-8.331" transform="translate(-0.987 -8.103)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12433" data-name="Path 12433" d="M908.774,168.857a27.432,27.432,0,0,1-7.668-3.2" transform="translate(-3.676 -11.804)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12434" data-name="Path 12434" d="M934.279,165.578a27.452,27.452,0,0,1-8.258,3.378" transform="translate(-8.071 -11.789)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12435" data-name="Path 12435" d="M947.061,152.883a27.484,27.484,0,0,0,3.331-7.973" transform="translate(-11.782 -8.143)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12436" data-name="Path 12436" d="M950.443,127.555a27.431,27.431,0,0,0-3.335-8.09" transform="translate(-11.791 -3.655)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12437" data-name="Path 12437" d="M926.139,104.324a27.455,27.455,0,0,1,8.381,3.493" transform="translate(-8.092 -0.985)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12438" data-name="Path 12438" d="M900.825,107.754a27.451,27.451,0,0,1,8.282-3.43" transform="translate(-3.627 -0.985)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12439" data-name="Path 12439" d="M885.882,127.494a27.461,27.461,0,0,1,3.292-7.978" transform="translate(-0.991 -3.664)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <g id="Group_17510" data-name="Group 17510" transform="translate(907.884 98.742)">
+        <circle id="Ellipse_614" data-name="Ellipse 614" cx="3.879" cy="3.879" r="3.879" fill="none" stroke="#037dff" stroke-width="2"/>
+        <circle id="Ellipse_615" data-name="Ellipse 615" cx="3.879" cy="3.879" r="3.879" transform="translate(0 55.241)" fill="none" stroke="#037dff" stroke-width="2"/>
+      </g>
+      <g id="Group_17511" data-name="Group 17511" transform="translate(888.353 106.832)">
+        <circle id="Ellipse_616" data-name="Ellipse 616" cx="3.879" cy="3.879" r="3.879" transform="translate(39.061)" fill="none" stroke="#037dff" stroke-width="2"/>
+        <circle id="Ellipse_617" data-name="Ellipse 617" cx="3.879" cy="3.879" r="3.879" transform="translate(0 39.061)" fill="none" stroke="#037dff" stroke-width="2"/>
+      </g>
+      <g id="Group_17512" data-name="Group 17512" transform="translate(888.353 106.832)">
+        <circle id="Ellipse_618" data-name="Ellipse 618" cx="3.879" cy="3.879" r="3.879" fill="none" stroke="#037dff" stroke-width="2"/>
+        <circle id="Ellipse_619" data-name="Ellipse 619" cx="3.879" cy="3.879" r="3.879" transform="translate(39.061 39.061)" fill="none" stroke="#037dff" stroke-width="2"/>
+      </g>
+      <g id="Group_17513" data-name="Group 17513" transform="translate(880.263 126.363)">
+        <circle id="Ellipse_620" data-name="Ellipse 620" cx="3.879" cy="3.879" r="3.879" fill="none" stroke="#037dff" stroke-width="2"/>
+        <circle id="Ellipse_621" data-name="Ellipse 621" cx="3.879" cy="3.879" r="3.879" transform="translate(55.241)" fill="none" stroke="#037dff" stroke-width="2"/>
+      </g>
+      <path id="Path_12440" data-name="Path 12440" d="M929.3,130.7l-13.2-11.676a.815.815,0,0,0-1.08,0L901.83,130.7" transform="translate(-3.804 -3.541)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_12441" data-name="Path 12441" d="M926.655,129.557v17.734a.821.821,0,0,1-.821.821H906.745a.821.821,0,0,1-.821-.821V129.557" transform="translate(-4.526 -5.435)" fill="none" stroke="#037dff" stroke-width="2"/>
+      <path id="Path_12442" data-name="Path 12442" d="M931.095,129.557" transform="translate(-8.966 -5.435)" fill="none" stroke="#037dff" stroke-width="2"/>
+      <path id="Path_12443" data-name="Path 12443" d="M905.924,129.557" transform="translate(-4.526 -5.435)" fill="none" stroke="#037dff" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

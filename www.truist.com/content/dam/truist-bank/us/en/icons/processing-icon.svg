@@ -1,0 +1,25 @@
+<svg class="processing-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+</style>
+<g id="Group_14576" transform="translate(-1394.586 -336.733)">
+	<g id="Group_14572" transform="translate(1401 338.148)">
+		<path id="Path_10385" class="st0" d="M6.8,27.1v-7.8c0,0,0.4-7.5,9-8.2c4.3-0.1,7.5,0,7.5,0"/>
+		<path id="Path_10386" class="st1" d="M19.1,6.3l4.8,4.8l-4.8,4.8"/>
+	</g>
+	<g id="Group_14573" transform="translate(1445.142 343.004) rotate(90)">
+		<path id="Path_10385-2" class="st0" d="M6.3,14.1V6.3c0,0,0.4-7.5,9-8.2c4.3-0.1,7.5,0,7.5,0"/>
+		<path id="Path_10386-2" class="st1" d="M18.6-6.8l4.8,4.8l-4.8,4.8"/>
+	</g>
+	<g id="Group_14574" transform="translate(1440.142 388.148) rotate(180)">
+		<path id="Path_10385-3" class="st0" d="M-6.8,14.6V6.9c0,0,0.4-7.5,9-8.2c4.3-0.1,7.5,0,7.5,0"/>
+		<path id="Path_10386-3" class="st1" d="M5.5-6.3l4.8,4.8L5.5,3.4"/>
+	</g>
+	<g id="Group_14575" transform="translate(1396 383.292) rotate(-90)">
+		<path id="Path_10385-4" class="st0" d="M-6.3,27.7v-7.8c0,0,0.4-7.5,9-8.2c4.3-0.1,7.5,0,7.5,0"/>
+		<path id="Path_10386-4" class="st1" d="M6.1,6.8l4.8,4.8l-4.8,4.8"/>
+	</g>
+</g>
+</svg>

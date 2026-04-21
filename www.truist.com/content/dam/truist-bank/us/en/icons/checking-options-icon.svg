@@ -1,0 +1,22 @@
+<svg class="checking-options-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+</style>
+<g id="Group_16282" transform="translate(-10 -5.698)">
+	<g id="Group_14519" transform="translate(15.859 37.513)">
+		<path id="Path_9715" class="st0" d="M12.9,8l2.1,1.9l3.2-3.2"/>
+		<path id="Path_9716" class="st0" d="M12.9,17.3l2.1,1.9l3.2-3.2"/>
+		<line id="Line_2246" class="st1" x1="21.7" y1="8.5" x2="39.4" y2="8.5"/>
+		<path id="Path_9719" class="st1" d="M21.7,17.6h15.2"/>
+	</g>
+	<path id="Path_9720" class="st1" d="M61.6,58.9V13.4H23.9v50h37.8"/>
+	<g id="Group_16283" transform="translate(14.842 11.471)">
+		<rect id="Rectangle_773" x="12.9" y="6.7" class="st0" width="30.4" height="15.8"/>
+		<path id="Path_9735" class="st0" d="M17.2,17.7c0.2-0.7,0.4-1.4,0.9-2c0.7,0.5,0.9,1.5,1.7,1.7c0.3,0.1,0.7,0,1-0.1
+			c0.5-0.2,1-0.3,1.5-0.6c0.2-0.1,0.3-0.1,0.5-0.1c0.1,0,0.2,0.1,0.3,0.2c0.4,0.1,0.7,0.2,1.1,0.1c0.7,0.1,1.4,0.2,2.1,0.5
+			c1.7,0.4,3.4,0.4,5.1,0"/>
+	</g>
+</g>
+</svg>

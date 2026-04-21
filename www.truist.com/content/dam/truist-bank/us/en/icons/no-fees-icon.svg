@@ -1,0 +1,25 @@
+<svg class="no-fees-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65" style="enable-background:new 0 0 65 65;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+	.st3{fill:#037dff;stroke:#037dff;stroke-miterlimit:10;}
+</style>
+<g id="Group_16286" transform="translate(-1633 -858)">
+	<g id="Group_1806" transform="translate(1633 858)">
+		<g id="Ellipse_82" transform="translate(0 0)">
+			<circle class="st0" cx="33" cy="33.5" r="23.2"/>
+			<circle class="st1" cx="33" cy="33.5" r="22.2"/>
+		</g>
+		<path id="Path_10406" class="st2" d="M17.4,48.4l4.1-3.9"/>
+		<path id="Path_10407" class="st2" d="M44.1,21.7l3.6-3.7"/>
+	</g>
+	<path id="Union_92" class="st3" d="M1665.1,902.7v-2.1h-3c-2,0-3.6-1.6-3.7-3.6c0-0.4,0.4-0.7,0.7-0.7l0,0c0.4,0,0.7,0.3,0.7,0.7
+		l0,0l0,0c0,1.2,1,2.2,2.2,2.1h3v-6.5h-3c-2,0-3.6-1.6-3.7-3.6v-2.1c0-2,1.7-3.6,3.7-3.6h3v-2.1c0-0.4,0.4-0.7,0.7-0.7
+		c0.4,0,0.7,0.4,0.7,0.7v2.1h3c2,0,3.6,1.6,3.7,3.6c0,0.4-0.4,0.7-0.7,0.7s-0.7-0.4-0.7-0.7c0-1.2-1-2.1-2.2-2.1h-3v6.5h3
+		c2,0,3.6,1.6,3.7,3.6v2.1c0,2-1.7,3.6-3.7,3.6h-3v2.1c0,0.4-0.4,0.7-0.7,0.7C1665.5,903.4,1665.1,903.1,1665.1,902.7L1665.1,902.7z
+		 M1669.6,899c1.2,0,2.2-0.9,2.2-2.1v-2.1c0-1.2-1-2.2-2.2-2.1h-3v6.5L1669.6,899z M1660,886.7v2.1c0,1.2,1,2.1,2.2,2.1h3v-6.5h-3
+		C1661,884.6,1660,885.5,1660,886.7z"/>
+</g>
+</svg>

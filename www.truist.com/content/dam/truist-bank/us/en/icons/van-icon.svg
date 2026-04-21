@@ -1,0 +1,22 @@
+
+<svg class="van-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="90" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st1{stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linejoin:round;}
+</style>
+<g id="Group_17142" transform="translate(-6414 -1846.879)">
+	<g id="Group_16761" transform="translate(6335.095 1748.772)">
+		<circle id="Ellipse_493" class="st0" cx="90.5" cy="144.4" r="6.1"/>
+		<circle id="Ellipse_494" class="st0" cx="134.4" cy="144.4" r="6.1"/>
+		<path id="Path_12031" class="st1" d="M100.7,143.8h22.9"/>
+		<path id="Path_12032" class="st0" d="M80.4,143.8h-7.2v-11.3c0,0-1.1-19.6,5.3-19.6c-0.1,0,44.3,0,51.5,0
+			c10.2,0.1,12.1,12.1,12.1,12.1s4.9,0.1,7.4,3.1c1.3,2.7,1.9,0.8,1.9,15.8"/>
+		<path id="Path_12033" class="st1" d="M144.4,143.8h6.4"/>
+		<rect id="Rectangle_5253" x="152.1" y="138" class="st2" width="3" height="5"/>
+		<rect id="Rectangle_5254" x="70.1" y="138" class="st2" width="3" height="5"/>
+	</g>
+	<path id="Rectangle_3731" class="st0" d="M6462.2,1864.9h2c4.6,0,8.3,3.7,8.3,8.3l0,0v1.1h-10.3L6462.2,1864.9L6462.2,1864.9z"/>
+</g>
+</svg>

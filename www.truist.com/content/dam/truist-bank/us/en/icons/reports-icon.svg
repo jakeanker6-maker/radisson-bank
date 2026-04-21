@@ -1,0 +1,25 @@
+<svg class="reports-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2.001;stroke-linecap:round;stroke-linejoin:round;}
+	.st3{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+</style>
+<g id="Group_14585" transform="translate(-9.985 -5)">
+	<g id="Group_14563" transform="translate(10.985 6)">
+		<path id="Rectangle_782" class="st0" d="M14.7,6.7h34.1c1.2,0,2.1,1,2.1,2.1v45.7c0,1.2-1,2.1-2.1,2.1H14.7c-1.2,0-2.1-1-2.1-2.1
+			V8.8C12.6,7.6,13.6,6.7,14.7,6.7z"/>
+		<g id="Group_14565" transform="translate(7.856 12.05)">
+			<g id="Group_14562">
+				<path id="Path_10378" class="st1" d="M12.6,22.2L20,15l7.8,6.2l7.6-12.6"/>
+				<path id="Path_10379" class="st2" d="M33.2,7.3l3.4-0.6l1.2,3.3"/>
+			</g>
+		</g>
+		<line id="Line_2281" class="st1" x1="20.5" y1="46.4" x2="20.5" y2="40.9"/>
+		<path id="Path_10391" class="st3" d="M28.1,46.4v-9.8"/>
+		<line id="Line_2283" class="st1" x1="35.7" y1="46.4" x2="35.7" y2="40.9"/>
+		<line id="Line_2284" class="st1" x1="43.3" y1="46.4" x2="43.3" y2="33.5"/>
+	</g>
+</g>
+</svg>

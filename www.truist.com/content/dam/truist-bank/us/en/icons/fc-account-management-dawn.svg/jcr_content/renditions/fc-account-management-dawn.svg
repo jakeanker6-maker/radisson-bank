@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 205 205" style="enable-background:new 0 0 205 205;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#F2F1F6;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+</style>
+<g id="Group_14659" transform="translate(-123 -221.794)">
+	<g id="dimension_icon_2" transform="translate(-300 -134.206)">
+		<g id="icon_box" transform="translate(-34 65)">
+			<path id="Rectangle_3717" class="st0" d="M467.2,291.4h185c5.5,0,10,4.5,10,10v185c0,5.5-4.5,10-10,10h-185c-5.5,0-10-4.5-10-10
+				v-185C457.2,295.9,461.7,291.4,467.2,291.4z"/>
+		</g>
+	</g>
+	<g id="Group_16776" transform="translate(191.42 288.407)">
+		<g id="Group_14519">
+			<path id="Path_9715" class="st1" d="M9.8,45.2l3.6,3.3l5.6-5.7"/>
+			<path id="Path_9716" class="st1" d="M9.8,61.4l3.6,3.3L19,59"/>
+			<line id="Line_2246" class="st2" x1="25.2" y1="46" x2="56.1" y2="46"/>
+			<path id="Path_9719" class="st2" d="M25.2,61.8h26.5"/>
+		</g>
+		<path id="Path_9720" class="st2" d="M67.2,68.7V-7.7H1.4v84h65.8"/>
+		<circle id="Ellipse_565" class="st2" cx="34.1" cy="11.6" r="5.9"/>
+		<path id="Rectangle_5252" class="st2" d="M29.9,17.5h8.4c1.9,0,3.4,1.5,3.4,3.4l0,0v5H26.6v-5C26.6,19,28.1,17.5,29.9,17.5z"/>
+	</g>
+</g>
+</svg>

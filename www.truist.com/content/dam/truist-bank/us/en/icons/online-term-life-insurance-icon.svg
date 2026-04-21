@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="51" viewBox="0 0 80 51">
+  <g id="Group_16846" data-name="Group 16846" transform="translate(-328 -2692)">
+    <g id="Group_11343" data-name="Group 11343" transform="translate(245.595 2595.417)">
+      <g id="Rectangle_1104" data-name="Rectangle 1104" transform="translate(92.905 96.583)">
+        <path id="Path_12053" data-name="Path 12053" d="M91.294,96.583h55.862a2.277,2.277,0,0,1,2.07,2.438h0v43.9h-60v-43.9A2.276,2.276,0,0,1,91.294,96.583Z" transform="translate(-89.225 -96.583)" fill="none"/>
+        <rect id="Rectangle_3756" data-name="Rectangle 3756" width="58.234" height="43.902" rx="0.903" transform="translate(0.962 1.22)" fill="none" stroke="#037dff" stroke-width="2"/>
+      </g>
+      <line id="Line_318" data-name="Line 318" x2="78" transform="translate(83.405 146.583)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <g id="Rectangle_1105" data-name="Rectangle 1105" transform="translate(97.905 101.462)">
+        <rect id="Rectangle_3757" data-name="Rectangle 3757" width="48.796" height="36.585" fill="none"/>
+        <rect id="Rectangle_3758" data-name="Rectangle 3758" width="48" height="34.146" transform="translate(1 1.219)" fill="none" stroke="#037dff" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="Group_16812" data-name="Group 16812" transform="translate(-6 6.696)">
+      <circle id="Ellipse_613" data-name="Ellipse 613" cx="5" cy="5" r="5" transform="translate(370 2701.304)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Rectangle_5253" data-name="Rectangle 5253" d="M2,0H12a2,2,0,0,1,2,2V7a0,0,0,0,1,0,0H0A0,0,0,0,1,0,7V2A2,2,0,0,1,2,0Z" transform="translate(368 2711.304)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

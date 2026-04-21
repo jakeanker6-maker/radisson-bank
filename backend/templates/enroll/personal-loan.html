@@ -1,0 +1,90 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistenrollment-wizard">
+    <h1>Apply for a Personal Loan</h1>
+    
+    <div class="-truiststeps">
+        <span class="-truiststep active">1. Purpose</span>
+        <span class="-truiststep">2. Amount & Term</span>
+        <span class="-truiststep">3. Review</span>
+    </div>
+    
+    <form id="-truistenrollment-form">
+        <div class="-truistform-step" id="-truiststep-1">
+            <h2>Loan Purpose</h2>
+            <div class="-truistform-group">
+                <label>What will you use this loan for?</label>
+                <select name="purpose">
+                    <option value="personal">Personal Expenses</option>
+                    <option value="debt_consolidation">Debt Consolidation</option>
+                    <option value="home_improvement">Home Improvement</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-2" style="display:none;">
+            <h2>Loan Amount & Term</h2>
+            <div class="-truistform-group">
+                <label>Loan Amount ($)</label>
+                <input type="number" name="amount" value="10000" min="2000" max="50000" step="500">
+            </div>
+            <div class="-truistform-group">
+                <label>Loan Term</label>
+                <select name="term_months">
+                    <option value="24">24 months</option>
+                    <option value="36" selected>36 months</option>
+                    <option value="48">48 months</option>
+                    <option value="60">60 months</option>
+                </select>
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-3" style="display:none;">
+            <h2>Review Your Application</h2>
+            <p>Estimated APR: 6.99% - 18.99% (based on credit)</p>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-submit" onclick="submitEnrollment()">Submit Application</button>
+        </div>
+    </form>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function showStep(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step-' + i).style.display = (i === step) ? 'block' : 'none';
+    }
+}
+
+function nextStep() { if (currentStep < totalSteps) { currentStep++; showStep(currentStep); } }
+function prevStep() { if (currentStep > 1) { currentStep--; showStep(currentStep); } }
+
+function submitEnrollment() {
+    const form = document.getElementById('enrollment-form');
+    const formData = new FormData(form);
+    fetch('/api/enroll/personal-loan', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            purpose: formData.get('purpose'),
+            amount: parseFloat(formData.get('amount')),
+            term_months: parseInt(formData.get('term_months'))
+        })
+    })
+    .then(res => res.json())
+    .then(result => {
+        alert('Application submitted! ID: ' + result.application_id);
+        window.location.href = '/my-services';
+    });
+}
+
+showStep(1);
+</script>
+{% endblock %}

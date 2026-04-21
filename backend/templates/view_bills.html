@@ -1,0 +1,34 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<style>
+.bill-pay-btn { display: inline-block; padding: 6px 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 4px; font-size: 13px; }
+.bill-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; text-decoration: none; color: inherit; margin: 8px 0; }
+.bill-category { margin-bottom: 24px; }
+.bill-category h2 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+.view-header { padding: 24px 32px; border-bottom: 1px solid #e5e7eb; }
+.view-header h1 { font-size: 28px; font-weight: 600; margin-bottom: 8px; }
+.view-description { color: #6b7280; font-size: 15px; }
+.bills-categories { padding: 24px 32px; }
+</style>
+<div class="-truistview-header">
+    <h1>Pay Bills</h1>
+    <p class="-truistview-description">Pay your regular bills including utilities, phone, internet, insurance, housing, and more.</p>
+</div>
+
+<div class="-truistbills-categories">
+    {% for category in services.bills %}
+    <div class="-truistbill-category" id="-truistsection-{{ category.name|lower|replace(' ', '-') }}">
+        <h2>{{ category.name }}</h2>
+        <div class="-truistbill-items">
+            {% for item in category.submenu %}
+            <a href="{{ item.link }}" class="-truistbill-item">
+                <span class="-truistbill-name">{{ item.name }}</span>
+                <span class="-truistbill-pay-btn">Pay</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

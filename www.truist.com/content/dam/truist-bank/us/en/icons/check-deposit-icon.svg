@@ -1,0 +1,26 @@
+
+<svg class="check-deposit-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65" style="enable-background:new 0 0 65 65;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+<g id="Group_14571" transform="translate(-430 -604.5)">
+	<path id="Rectangle_772" class="st0" d="M437.7,621.8h49.2c2.4,0,4.4,2,4.4,4.4v25.5c0,2.4-2,4.4-4.4,4.4h-49.2
+		c-2.4,0-4.4-2-4.4-4.4v-25.5C433.2,623.8,435.2,621.8,437.7,621.8z"/>
+	<path id="Path_36" class="st0" d="M480.3,638.4"/>
+	<path id="Path_37" class="st0" d="M480.3,638.4"/>
+	<path id="Rectangle_3" class="st0" d="M480.5,644.7v-11.4h1.6c0.9,0,1.6,0.7,1.6,1.6l0,0v8.1c0,0.9-0.7,1.6-1.6,1.6L480.5,644.7
+		L480.5,644.7z"/>
+	<path id="Rectangle_3714" class="st0" d="M433.5,644.7v-11.4h1.6c0.9,0,1.6,0.7,1.6,1.6v8.1c0,0.9-0.7,1.6-1.6,1.6L433.5,644.7
+		L433.5,644.7z"/>
+	<line id="Line_2250" class="st1" x1="480.4" y1="654.8" x2="480.4" y2="622"/>
+	<g id="Group_14529" transform="translate(441.795 615.652)">
+		<rect id="Rectangle_773" x="0.9" y="15" class="st2" width="30.7" height="16.4"/>
+		<path id="Path_9735" class="st2" d="M5.5,26.5c0.2-0.7,0.4-1.4,0.9-2c0.7,0.5,1,1.5,1.8,1.7c0.4,0.1,0.7,0,1.1-0.1
+			c0.5-0.2,1.1-0.4,1.5-0.6c0.2-0.1,0.4-0.2,0.5-0.1c0.1,0.1,0.2,0.1,0.3,0.2c0.4,0.2,0.8,0.1,1.2,0.1c0.7,0.1,1.4,0.3,2.1,0.5
+			c1.7,0.4,3.5,0.4,5.3,0"/>
+	</g>
+</g>
+</svg>

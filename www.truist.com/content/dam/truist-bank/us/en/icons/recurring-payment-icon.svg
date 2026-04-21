@@ -1,0 +1,28 @@
+
+<svg class="recurring-payment-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65" >
+<style type="text/css">
+	.st0{fill:#037dff;stroke:#037dff;stroke-width:0.5;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2.001;stroke-linecap:round;stroke-linejoin:round;}
+</style>
+<g id="Group_14566" transform="translate(-6.323 -4.328)">
+	<path id="Union_3" class="st0" d="M39.2,48.7v-2.4h-3.1c-2.2,0-3.9-1.8-3.9-3.9c0-0.4,0.3-0.8,0.8-0.8c0,0,0,0,0,0l0,0
+		c0.4,0,0.8,0.4,0.8,0.8c0,0,0,0,0,0l0,0c0,1.3,1,2.4,2.3,2.4c0,0,0,0,0,0h3.1v-7.1h-3.1c-2.2,0-3.9-1.8-3.9-3.9v-2.4
+		c0-2.2,1.7-3.9,3.9-3.9h3.1V25c0-0.4,0.3-0.8,0.7-0.8c0.4,0,0.8,0.3,0.8,0.7c0,0,0,0.1,0,0.1v2.4h3.1c2.2,0,3.9,1.8,3.9,3.9
+		c0,0.4-0.3,0.8-0.7,0.8c-0.4,0-0.8-0.3-0.8-0.7c0,0,0,0,0-0.1c0-1.3-1-2.4-2.3-2.4h-3.1v7.1h3.1c2.2,0,3.9,1.8,3.9,3.9v2.4
+		c0,2.2-1.7,3.9-3.9,3.9h-3.1v2.4c0,0.4-0.3,0.8-0.7,0.8C39.6,49.5,39.2,49.2,39.2,48.7C39.2,48.7,39.2,48.7,39.2,48.7L39.2,48.7z
+		 M43.8,44.7c1.3,0,2.3-1.1,2.3-2.4V40c0-1.3-1-2.4-2.3-2.4h-3.1v7.1L43.8,44.7z M33.8,31.3v2.4c0,1.3,1,2.4,2.3,2.4c0,0,0,0,0,0
+		h3.1V29h-3.1C34.8,29,33.8,30,33.8,31.3L33.8,31.3z"/>
+	<g id="Group_14538" transform="translate(7.384 5.434)">
+		<g id="Group_14525" transform="translate(0 1.515)">
+			<path id="Path_9711" class="st1" d="M10,35.8C6.2,24.1,12.6,11.5,24.4,7.6C31.8,5.2,40,6.9,45.9,12"/>
+		</g>
+		<path id="Path_9729" class="st2" d="M39.9,16.1l8.1-1.4l-0.9-8.2"/>
+		<g id="Group_14537" transform="translate(9.318 21.805)">
+			<path id="Path_9711-2" class="st1" d="M45.5,6.6c2.4,12.1-5.5,23.9-17.6,26.3c-6.8,1.3-13.8-0.5-19-5"/>
+		</g>
+		<path id="Path_10340" class="st2" d="M24.3,47l-8.1,1.4l0.9,8.2"/>
+	</g>
+</g>
+</svg>

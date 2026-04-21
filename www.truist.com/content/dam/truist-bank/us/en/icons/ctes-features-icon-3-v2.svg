@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 65 65">
+  <g id="Icon" transform="translate(-1031 -1061)">
+    <rect id="Rectangle_5366" data-name="Rectangle 5366" width="65" height="65" transform="translate(1031 1061)" fill="#fff"/>
+    <g id="Group_16907" data-name="Group 16907" transform="translate(561.029 344.434)">
+      <path id="Path_11983" data-name="Path 11983" d="M521.782,737.513v34.2a4.1,4.1,0,0,1-4.1,4.1h-31.34a4.1,4.1,0,0,1-4.1-4.1v-45.1a4.1,4.1,0,0,1,4.1-4.1h31.34a4.1,4.1,0,0,1,4.1,4.1v4.437" transform="translate(0 0)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <path id="Path_11984" data-name="Path 11984" d="M507.172,731.97" transform="translate(14.61 5.543)" fill="none" stroke="#037dff" stroke-width="2"/>
+      <path id="Path_11985" data-name="Path 11985" d="M507.172,727.894" transform="translate(14.61 3.153)" fill="none" stroke="#037dff" stroke-width="2"/>
+      <circle id="Ellipse_555" data-name="Ellipse 555" cx="10.02" cy="10.02" r="10.02" transform="translate(491.997 728.751)" fill="#fff" stroke="#037dff" stroke-width="2"/>
+      <path id="Path_11986" data-name="Path 11986" d="M494.712,729.6v6.337a.563.563,0,0,0,.384.534l3.553,1.187" transform="translate(7.305 4.154)" fill="#fff" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <line id="Line_2408" data-name="Line 2408" x2="25.385" transform="translate(489.61 755.652)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <line id="Line_2409" data-name="Line 2409" x2="25.385" transform="translate(489.61 762.552)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <line id="Line_2410" data-name="Line 2410" x2="25.385" transform="translate(489.61 769.451)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

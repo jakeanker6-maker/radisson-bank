@@ -1,0 +1,28 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Business Banking</h1>
+    <p class="-truistview-description">Solutions for small to medium businesses including checking, loans, and payment processing.</p>
+</div>
+
+<div class="-truistservices-grid">
+    {% for service in services.business %}
+    <div class="-truistservice-card">
+        <div class="-truistservice-icon">
+            {% if service.icon == 'briefcase' %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% elif service.icon == 'building' %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><rect x="4" y="2" width="16" height="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7v2M12 7v2M20 7v2M4 12h4v4H4zM12 12h4v4h-4zM4 17h4M12 17h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% elif service.icon == 'terminal' %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {% endif %}
+        </div>
+        <h3>{{ service.name }}</h3>
+        <a href="{{ service.link }}" class="-truistservice-link">Learn More</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

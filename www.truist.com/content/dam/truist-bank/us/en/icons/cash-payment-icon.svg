@@ -1,0 +1,27 @@
+<svg class="cash-payment-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st3{fill:none;stroke:#037dff;stroke-width:2;}
+	.st4{fill:#037dff;stroke:#037dff;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+<g id="Group_17130" transform="translate(-1183.126 -865)">
+	<g id="Rectangle_789" transform="translate(1191 865)">
+		<rect x="4.3" y="13.7" class="st0" width="49" height="30"/>
+		<rect x="5.3" y="14.7" class="st1" width="47" height="28"/>
+	</g>
+	<path id="Path_10399" class="st2" d="M1193.1,888.7h-4.6v27h46.1v-4.6"/>
+	<path id="Path_10400" class="st3" d="M1234.3,908c0,0,0.4-8.8,9.7-9.7"/>
+	<path id="Path_10401" class="st3" d="M1234.3,879.3c0,0,0.4,8.8,9.7,9.7"/>
+	<path id="Path_10402" class="st3" d="M1206,879.3c0,0-0.4,8.8-9.7,9.7"/>
+	<path id="Path_10403" class="st3" d="M1206,908c0,0-0.4-8.8-9.7-9.7"/>
+	<path id="Union_168" class="st4" d="M1219.3,902.4v-1.6h-2.4c-1.6,0.1-2.9-1.2-3-2.7c0-0.3,0.3-0.6,0.6-0.5c0.3,0,0.6,0.2,0.6,0.5
+		c0,0.9,0.8,1.7,1.8,1.6h2.4v-4.9h-2.4c-1.6,0.1-2.9-1.2-3-2.7v-1.6c0.1-1.6,1.4-2.8,3-2.7h2.4v-1.7c0-0.3,0.3-0.6,0.7-0.5
+		c0.3,0,0.5,0.2,0.5,0.5v1.7h2.4c1.6-0.1,2.9,1.2,3,2.7c0,0.3-0.3,0.6-0.7,0.5c-0.3,0-0.5-0.2-0.5-0.5c0-0.9-0.8-1.7-1.8-1.6h-2.4
+		v4.9h2.4c1.6-0.1,2.9,1.2,3,2.7v1.6c-0.1,1.6-1.4,2.8-3,2.7h-2.4v1.6c0,0.3-0.3,0.6-0.7,0.5
+		C1219.5,902.9,1219.3,902.7,1219.3,902.4z M1222.9,899.6c0.9,0,1.7-0.7,1.8-1.6v-1.6c0-0.9-0.8-1.7-1.8-1.6h-2.4v4.9L1222.9,899.6z
+		 M1215.1,890.3v1.6c0,0.9,0.8,1.7,1.8,1.6h2.4v-4.9h-2.4C1216,888.6,1215.2,889.4,1215.1,890.3z"/>
+</g>
+</svg>

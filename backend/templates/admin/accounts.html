@@ -1,0 +1,141 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Admin Accounts Header -->
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>Account Management</h1>
+        <p>Manage all enrolled accounts</p>
+    </div>
+</section>
+
+<!-- Filters -->
+<section class="-truistfilters-section">
+    <form method="get" action="/admin/accounts" class="-truistfilter-form">
+        <div class="-truistfilter-group">
+            <label for="account_type">Account Type</label>
+            <select id="-truistaccount_type" name="account_type" onchange="this.form.submit()">
+                <option value="">All Types</option>
+                <option value="checking" {% if account_type_filter == 'checking' %}selected{% endif %}>Checking</option>
+                <option value="savings" {% if account_type_filter == 'savings' %}selected{% endif %}>Savings</option>
+                <option value="credit-cards" {% if account_type_filter == 'credit-cards' %}selected{% endif %}>Credit Cards</option>
+                <option value="mortgage" {% if account_type_filter == 'mortgage' %}selected{% endif %}>Mortgage</option>
+                <option value="loans" {% if account_type_filter == 'loans' %}selected{% endif %}>Loans</option>
+            </select>
+        </div>
+    </form>
+</section>
+
+<!-- Accounts Table -->
+<section class="-truisttable-section">
+    <table class="-truistdata-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Type</th>
+                <th>Account Number</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+            <tr>
+                <td class="-truistuser-cell">
+                    <div class="-truistuser-info">
+                        <span class="-truistuser-name">{{ account.user_name }}</span>
+                        <span class="-truistuser-email">{{ account.user_email }}</span>
+                    </div>
+                </td>
+                <td>
+                    <span class="-truistaccount-type-badge {{ account.account_type }}-badge">
+                        {{ account.account_type }}
+                    </span>
+                </td>
+                <td class="-truistaccount-number">{{ account.account_number }}</td>
+                <td class="-truistbalance-cell">${{ "{:,.2f}".format(account.balance) }}</td>
+                <td>
+                    <span class="-truistbadge {{ 'badge-active' if account.status == 'active' else 'badge-pending' }}">
+                        {{ account.status }}
+                    </span>
+                </td>
+                <td class="-truistactions-cell">
+                    <button class="-truistaction-btn-icon" onclick="updateBalance('{{ account.id }}')" title="Update Balance">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="-truistaction-btn-icon" onclick="seedTransactions('{{ account.id }}')" title="Seed Transactions">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 8v4m0 4v4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="-truistempty-row">No accounts found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<section class="-truistpagination-section">
+    <div class="-truistpagination-info">
+        Showing {{ ((page - 1) * limit) + 1 }} to {{ min(page * limit, total) }} of {{ total }} accounts
+    </div>
+    <div class="-truistpagination-controls">
+        {% if page > 1 %}
+        <a href="/admin/accounts?page={{ page - 1 }}{% if account_type_filter %}&account_type={{ account_type_filter }}{% endif %}" class="-truistbtn small">Previous</a>
+        {% endif %}
+        <span class="-truistpage-indicator">Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+        <a href="/admin/accounts?page={{ page + 1 }}{% if account_type_filter %}&account_type={{ account_type_filter }}{% endif %}" class="-truistbtn small">Next</a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Update Balance Modal -->
+<div id="-truistupdate-balance-modal" class="-truistmodal" style="display: none;">
+    <div class="-truistmodal-content">
+        <span class="-truistclose" onclick="closeModal()">&times;</span>
+        <h2>Update Account Balance</h2>
+        <form id="-truistupdate-balance-form">
+            <input type="hidden" id="-truistaccount_id" name="account_id">
+            <div class="-truistform-group">
+                <label for="new_balance">New Balance</label>
+                <input type="number" id="-truistnew_balance" name="new_balance" step="0.01" required>
+            </div>
+            <div class="-truistform-actions">
+                <button type="button" class="-truistbtn secondary" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="-truistbtn primary">Update Balance</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Seed Transactions Modal -->
+<div id="-truistseed-transactions-modal" class="-truistmodal" style="display: none;">
+    <div class="-truistmodal-content">
+        <span class="-truistclose" onclick="closeModal()">&times;</span>
+        <h2>Seed Transactions</h2>
+        <form id="-truistseed-transactions-form">
+            <input type="hidden" id="-truistseed_account_id" name="account_id">
+            <div class="-truistform-group">
+                <label for="tx_count">Number of Transactions</label>
+                <input type="number" id="-truisttx_count" name="count" value="10" min="1" max="100" required>
+            </div>
+            <div class="-truistform-actions">
+                <button type="button" class="-truistbtn secondary" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="-truistbtn primary">Seed Transactions</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

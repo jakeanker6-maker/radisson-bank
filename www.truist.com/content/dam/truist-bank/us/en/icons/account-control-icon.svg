@@ -1,0 +1,26 @@
+
+<svg class="account-control-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+</style>
+<g id="Group_14588" transform="translate(-84.42 -89.488)">
+	<g id="Group_14587">
+		<g id="Group_14561">
+			<line id="Line_2273" class="st0" x1="128.8" y1="130.2" x2="130.7" y2="130.2"/>
+			<line id="Line_2274" class="st0" x1="141.1" y1="134.6" x2="143.9" y2="134.6"/>
+			<line id="Line_2275" class="st0" x1="137.8" y1="139.1" x2="143.9" y2="139.1"/>
+			<circle id="Ellipse_9" class="st0" cx="132" cy="130.2" r="1.1"/>
+			<circle id="Ellipse_10" class="st0" cx="140" cy="134.6" r="1.1"/>
+			<circle id="Ellipse_11" class="st0" cx="136.7" cy="139.1" r="1.1"/>
+			<line id="Line_2276" class="st0" x1="133.3" y1="130.2" x2="143.9" y2="130.2"/>
+			<line id="Line_2277" class="st0" x1="128.8" y1="134.6" x2="138.5" y2="134.6"/>
+			<line id="Line_2278" class="st0" x1="128.8" y1="139.1" x2="135.2" y2="139.1"/>
+		</g>
+		<circle id="Ellipse_17" class="st1" cx="108.4" cy="108.4" r="11.2"/>
+		<circle id="Ellipse_18" class="st1" cx="136.1" cy="134.4" r="12.7"/>
+		<path id="Path_10393" class="st1" d="M122.5,122.8c0,0-4.2-3.6-13.8-3.3c-24.2-0.7-21.3,21.8-21.3,21.8h32.3"/>
+	</g>
+</g>
+</svg>

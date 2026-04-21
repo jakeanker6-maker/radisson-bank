@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44.966" height="56.996" viewBox="0 0 44.966 56.996">
+  <g id="Group_13" data-name="Group 13" transform="translate(-708.388 -58.189)">
+    <path id="Path_17" data-name="Path 17" d="M721.828,144.267h-14.2c-.794,0-1.438-.96-1.438-2.145V114.048c0-1.185.643-2.145,1.438-2.145h10.2" transform="translate(3.201 -30.086)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    <path id="Path_18" data-name="Path 18" d="M725.476,187.308" transform="translate(-11.009 -73.122)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    <path id="Path_19" data-name="Path 19" d="M785.739,187.308" transform="translate(-45.403 -73.122)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    <path id="Path_20" data-name="Path 20" d="M787.6,111.892h10.49c.844,0,1.528.961,1.528,2.145V142.12c0,1.185-.684,2.145-1.528,2.145H783.6" transform="translate(-47.264 -30.079)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    <rect id="Rectangle_7" data-name="Rectangle 7" width="16.457" height="19.9" rx="4" transform="translate(722.408 94.286)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+    <g id="Group_12" data-name="Group 12" transform="translate(712.312 59.189)">
+      <circle id="Ellipse_7" data-name="Ellipse 7" cx="7.858" cy="7.858" r="7.858" transform="translate(20.934)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      <g id="Group_11" data-name="Group 11">
+        <circle id="Ellipse_8" data-name="Ellipse 8" cx="7.858" cy="7.858" r="7.858" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+      </g>
+    </g>
+    <circle id="Ellipse_9" data-name="Ellipse 9" cx="5.858" cy="5.858" r="5.858" transform="translate(724.778 78.722)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-width="2"/>
+  </g>
+</svg>

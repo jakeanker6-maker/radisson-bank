@@ -1,0 +1,24 @@
+<svg class="flexible-transfers-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:#037dff;stroke:#037dff;stroke-linejoin:round;}
+</style>
+<g id="Group_16782" transform="translate(-0.977 -2.641)">
+	<path id="Path_9707" class="st0" d="M20.4,35.6h-5c-5.3-0.2-9.8,3.9-10,9.2s3.9,9.8,9.2,10c0.2,0,0.4,0,0.6,0h45.7"/>
+	<path id="Path_9708" class="st0" d="M8.4,15.4h43.9c5.4-0.1,9.8,4.2,9.8,9.6c-0.1,5.4-4.5,9.7-9.8,9.6h-4.5"/>
+	<path id="Path_9709" class="st1" d="M55.8,60.3l5.2-5.5l-5.2-5.5"/>
+	<path id="Path_9710" class="st1" d="M12.8,10.3l-5,5.2l5,5.2"/>
+	<g id="Group_14515" transform="translate(17.199 15.796)">
+		<path id="Path_9711" class="st1" d="M28.1,12.3c4.1,6.2,2.3,14.5-3.8,18.5S9.8,33.1,5.7,27S3.4,12.5,9.6,8.4
+			c5-3.3,11.6-2.8,16.1,1.1"/>
+		<path id="Union_201" class="st2" d="M16.6,26.5V25h-2.1c-1.4,0.1-2.6-1-2.6-2.4c0-0.3,0.3-0.5,0.6-0.5c0.3,0,0.5,0.2,0.5,0.5
+			c0,0.8,0.7,1.5,1.6,1.5h2.1v-4.4h-2.1c-1.4,0.1-2.6-1-2.6-2.4v-1.5c0.1-1.4,1.2-2.5,2.6-2.4h2.1v-1.5c0-0.3,0.3-0.5,0.6-0.5
+			c0.2,0,0.4,0.2,0.5,0.5v1.5h2.1c1.4-0.1,2.6,1,2.6,2.4c0,0.3-0.3,0.5-0.6,0.5c-0.2,0-0.4-0.2-0.5-0.5c0-0.8-0.7-1.5-1.6-1.5h-2.1
+			v4.4h2.1c1.4-0.1,2.6,1,2.6,2.4v1.5c-0.1,1.4-1.2,2.5-2.6,2.4h-2.1v1.5c0,0.3-0.3,0.5-0.6,0.5C16.8,26.9,16.6,26.7,16.6,26.5
+			L16.6,26.5z M19.8,24.1c0.8,0,1.5-0.6,1.6-1.5v-1.5c0-0.8-0.7-1.5-1.6-1.5h-2.1v4.4L19.8,24.1z M12.9,15.8v1.5
+			c0,0.8,0.7,1.5,1.6,1.5h2.1v-4.4h-2.1C13.7,14.3,13,15,12.9,15.8z"/>
+	</g>
+</g>
+</svg>

@@ -1,0 +1,103 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistenrollment-wizard">
+    <h1>Open a Savings Account</h1>
+    
+    <div class="-truiststeps">
+        <span class="-truiststep active">1. Select Account</span>
+        <span class="-truiststep">2. Funding</span>
+        <span class="-truiststep">3. Review</span>
+    </div>
+    
+    <form id="-truistenrollment-form">
+        <div class="-truistform-step" id="-truiststep-1">
+            <h2>Choose Your Savings Account</h2>
+            <div class="-truistaccount-options">
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Radisson One Savings" checked>
+                    <h3>Radisson One Savings</h3>
+                    <p class="-truistrate">0.01% APY</p>
+                    <ul><li>$50 minimum to open</li><li>No monthly fee</li></ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Money Market">
+                    <h3>Money Market</h3>
+                    <p class="-truistrate">0.15% APY</p>
+                    <ul><li>$2,500 minimum</li><li>Check writing</li></ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Certificate of Deposit">
+                    <h3>Certificate of Deposit</h3>
+                    <p class="-truistrate">0.35% APY</p>
+                    <ul><li>Fixed rate</li><li>Various terms</li></ul>
+                </label>
+            </div>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-2" style="display:none;">
+            <h2>Initial Deposit</h2>
+            <div class="-truistform-group">
+                <label>Deposit Amount ($)</label>
+                <input type="number" name="initial_deposit" value="50" min="50" step="0.01">
+            </div>
+            <div class="-truistform-group" id="-truistcd-terms" style="display:none;">
+                <label>Term Length</label>
+                <select name="term_months">
+                    <option value="6">6 Months</option>
+                    <option value="12" selected>12 Months</option>
+                    <option value="24">24 Months</option>
+                    <option value="36">36 Months</option>
+                </select>
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-3" style="display:none;">
+            <h2>Review Your Application</h2>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-submit" onclick="submitEnrollment()">Submit Application</button>
+        </div>
+    </form>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function showStep(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step-' + i).style.display = (i === step) ? 'block' : 'none';
+    }
+    document.querySelectorAll('.step').forEach((el, idx) => {
+        el.classList.toggle('active', idx < step);
+    });
+}
+
+function nextStep() { if (currentStep < totalSteps) { currentStep++; showStep(currentStep); } }
+function prevStep() { if (currentStep > 1) { currentStep--; showStep(currentStep); } }
+
+function submitEnrollment() {
+    const form = document.getElementById('enrollment-form');
+    const formData = new FormData(form);
+    fetch('/api/enroll/savings', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            type: formData.get('type'),
+            initial_deposit: parseFloat(formData.get('initial_deposit') || '50'),
+            term_months: formData.get('term_months') ? parseInt(formData.get('term_months')) : null
+        })
+    })
+    .then(res => res.json())
+    .then(result => {
+        alert('Application submitted! ID: ' + result.application_id);
+        window.location.href = '/my-services';
+    });
+}
+
+showStep(1);
+</script>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Admin Users Header -->
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>User Management</h1>
+        <p>Manage all registered users</p>
+    </div>
+    <div class="-truistheader-actions">
+        <button class="-truistbtn primary" onclick="showCreateUserModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+                <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Create User
+        </button>
+    </div>
+</section>
+
+<!-- Search and Filters -->
+<section class="-truistfilters-section">
+    <form method="get" action="/admin/users" class="-truistsearch-form">
+        <div class="-truistsearch-input-group">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or email..."
+                value="{{ search_query or '' }}"
+            >
+        </div>
+        <button type="submit" class="-truistbtn secondary">Search</button>
+    </form>
+</section>
+
+<!-- Users Table -->
+<section class="-truisttable-section">
+    <table class="-truistdata-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td class="-truistuser-id">{{ user.id[:8] }}...</td>
+                <td class="-truistuser-name">{{ user.first_name }} {{ user.last_name }}</td>
+                <td class="-truistuser-email">{{ user.email }}</td>
+                <td>
+                    <span class="-truistbadge {{ 'badge-admin' if user.role == 'admin' else 'badge-user' }}">
+                        {{ user.role }}
+                    </span>
+                </td>
+                <td class="-truistdate-cell">{{ user.created_at[:10] }}</td>
+                <td>
+                    <span class="-truistbadge {{ 'badge-active' if user.is_active else 'badge-inactive' }}">
+                        {{ 'Active' if user.is_active else 'Inactive' }}
+                    </span>
+                </td>
+                <td class="-truistactions-cell">
+                    <button class="-truistaction-btn-icon" onclick="editUser('{{ user.id }}')" title="Edit User">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="-truistaction-btn-icon danger" onclick="deleteUser('{{ user.id }}')" title="Delete User">
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="-truistempty-row">No users found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<section class="-truistpagination-section">
+    <div class="-truistpagination-info">
+        Showing {{ ((page - 1) * limit) + 1 }} to {{ min(page * limit, total) }} of {{ total }} users
+    </div>
+    <div class="-truistpagination-controls">
+        {% if page > 1 %}
+        <a href="/admin/users?page={{ page - 1 }}{% if search_query %}&search={{ search_query }}{% endif %}" class="-truistbtn small">Previous</a>
+        {% endif %}
+        <span class="-truistpage-indicator">Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+        <a href="/admin/users?page={{ page + 1 }}{% if search_query %}&search={{ search_query }}{% endif %}" class="-truistbtn small">Next</a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Create User Modal -->
+<div id="-truistcreate-user-modal" class="-truistmodal" style="display: none;">
+    <div class="-truistmodal-content">
+        <span class="-truistclose" onclick="closeModal()">&times;</span>
+        <h2>Create New User</h2>
+        <form id="-truistcreate-user-form" method="post" action="/api/admin/users">
+            <div class="-truistform-group">
+                <label for="first_name">First Name</label>
+                <input type="text" id="-truistfirst_name" name="first_name" required>
+            </div>
+            <div class="-truistform-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="-truistlast_name" name="last_name" required>
+            </div>
+            <div class="-truistform-group">
+                <label for="email">Email</label>
+                <input type="email" id="-truistemail" name="email" required>
+            </div>
+            <div class="-truistform-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="-truistphone" name="phone">
+            </div>
+            <div class="-truistform-group">
+                <label for="password">Password</label>
+                <input type="password" id="-truistpassword" name="password" required>
+            </div>
+            <div class="-truistform-group">
+                <label for="role">Role</label>
+                <select id="-truistrole" name="role">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="-truistform-actions">
+                <button type="button" class="-truistbtn secondary" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="-truistbtn primary">Create User</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

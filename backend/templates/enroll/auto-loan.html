@@ -1,0 +1,93 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistenrollment-wizard">
+    <h1>Apply for an Auto Loan</h1>
+    
+    <div class="-truiststeps">
+        <span class="-truiststep active">1. Vehicle Type</span>
+        <span class="-truiststep">2. Amount & Terms</span>
+        <span class="-truiststep">3. Review</span>
+    </div>
+    
+    <form id="-truistenrollment-form">
+        <div class="-truistform-step" id="-truiststep-1">
+            <h2>Vehicle Information</h2>
+            <div class="-truistform-group">
+                <label>Vehicle Type</label>
+                <select name="vehicle_type">
+                    <option value="new">New Vehicle</option>
+                    <option value="used">Used Vehicle</option>
+                </select>
+            </div>
+            <div class="-truistform-group">
+                <label>Vehicle Value ($)</label>
+                <input type="number" name="vehicle_value" value="30000" min="5000" step="500">
+            </div>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-2" style="display:none;">
+            <h2>Loan Details</h2>
+            <div class="-truistform-group">
+                <label>Down Payment ($)</label>
+                <input type="number" name="down_payment" value="5000" min="0" step="500">
+            </div>
+            <div class="-truistform-group">
+                <label>Loan Term</label>
+                <select name="term_months">
+                    <option value="36">36 months</option>
+                    <option value="48" selected>48 months</option>
+                    <option value="60">60 months</option>
+                    <option value="72">72 months</option>
+                </select>
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-3" style="display:none;">
+            <h2>Review Your Application</h2>
+            <p>Estimated APR: 4.99% - 9.99% (based on credit)</p>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-submit" onclick="submitEnrollment()">Submit Application</button>
+        </div>
+    </form>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function showStep(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step-' + i).style.display = (i === step) ? 'block' : 'none';
+    }
+}
+
+function nextStep() { if (currentStep < totalSteps) { currentStep++; showStep(currentStep); } }
+function prevStep() { if (currentStep > 1) { currentStep--; showStep(currentStep); } }
+
+function submitEnrollment() {
+    const form = document.getElementById('enrollment-form');
+    const formData = new FormData(form);
+    fetch('/api/enroll/auto-loan', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            vehicle_type: formData.get('vehicle_type'),
+            vehicle_value: parseFloat(formData.get('vehicle_value')),
+            down_payment: parseFloat(formData.get('down_payment')),
+            term_months: parseInt(formData.get('term_months'))
+        })
+    })
+    .then(res => res.json())
+    .then(result => {
+        alert('Application submitted! ID: ' + result.application_id);
+        window.location.href = '/my-services';
+    });
+}
+
+showStep(1);
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Lifestyle & Finance</h1>
+    <p class="-truistview-description">Access sports betting, prediction markets, crypto, stock trading, P2P payments, and gaming services.</p>
+</div>
+
+<div class="-truistlifestyle-categories">
+    {% for category in services.lifestyle %}
+    <div class="-truistlifestyle-category" id="-truistsection-{{ category.name|lower|replace(' ', '-') }}">
+        <div class="-truistlifestyle-header">
+            <h2>{{ category.name }}</h2>
+            <span class="-truistlifestyle-arrow">&rarr;</span>
+        </div>
+        <div class="-truistlifestyle-items">
+            {% for item in category.submenu %}
+            <a href="{{ item.link }}" class="-truistlifestyle-item">
+                <span class="-truistitem-name">{{ item.name }}</span>
+                <span class="-truistitem-arrow">&rarr;</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

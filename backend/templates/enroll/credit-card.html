@@ -1,0 +1,104 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistenrollment-wizard">
+    <h1>Apply for a Credit Card</h1>
+    
+    <div class="-truiststeps">
+        <span class="-truiststep active">1. Select Card</span>
+        <span class="-truiststep">2. Credit Limit</span>
+        <span class="-truiststep">3. Review</span>
+    </div>
+    
+    <form id="-truistenrollment-form">
+        <div class="-truistform-step" id="-truiststep-1">
+            <h2>Choose Your Card</h2>
+            <div class="-truistaccount-options">
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Enjoy Cash" checked>
+                    <h3>Enjoy Cash</h3>
+                    <p class="-truistfee">$0 Annual Fee</p>
+                    <ul><li>2% cash back on dining, gas</li></ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Enjoy Travel">
+                    <h3>Enjoy Travel</h3>
+                    <p class="-truistfee">$95 Annual Fee</p>
+                    <ul><li>3x points on travel</li></ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Enjoy Beyond">
+                    <h3>Enjoy Beyond</h3>
+                    <p class="-truistfee">$0 Annual Fee</p>
+                    <ul><li>Low APR for balance transfer</li></ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Secured">
+                    <h3>Secured Card</h3>
+                    <p class="-truistfee">$0 Annual Fee</p>
+                    <ul><li>Build your credit</li></ul>
+                </label>
+            </div>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-2" style="display:none;">
+            <h2>Credit Information</h2>
+            <div class="-truistform-group">
+                <label>Requested Credit Limit (optional)</label>
+                <input type="number" name="credit_limit_requested" value="5000" min="500" step="500">
+            </div>
+            <div class="-truistform-group">
+                <label>Authorized User (optional)</label>
+                <input type="text" name="authorized_user" placeholder="Name">
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-3" style="display:none;">
+            <h2>Review Your Application</h2>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-submit" onclick="submitEnrollment()">Submit Application</button>
+        </div>
+    </form>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function showStep(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step-' + i).style.display = (i === step) ? 'block' : 'none';
+    }
+    document.querySelectorAll('.step').forEach((el, idx) => {
+        el.classList.toggle('active', idx < step);
+    });
+}
+
+function nextStep() { if (currentStep < totalSteps) { currentStep++; showStep(currentStep); } }
+function prevStep() { if (currentStep > 1) { currentStep--; showStep(currentStep); } }
+
+function submitEnrollment() {
+    const form = document.getElementById('enrollment-form');
+    const formData = new FormData(form);
+    fetch('/api/enroll/credit-card', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            type: formData.get('type'),
+            credit_limit_requested: parseFloat(formData.get('credit_limit_requested') || '5000'),
+            authorized_user: formData.get('authorized_user') || null
+        })
+    })
+    .then(res => res.json())
+    .then(result => {
+        alert('Application submitted! ID: ' + result.application_id);
+        window.location.href = '/my-services';
+    });
+}
+
+showStep(1);
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.7.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="calculator" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" style="enable-background:new 0 0 48 48;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linejoin:round;}
+</style>
+<line class="st0" x1="33.8962" y1="39.9939" x2="33.8962" y2="29.0519"/>
+<line class="st0" x1="13.1038" y1="38.9939" x2="26.8901" y2="38.9939"/>
+<line class="st0" x1="13.1038" y1="30.0519" x2="26.8901" y2="30.0519"/>
+<line class="st0" x1="13.1038" y1="21.1099" x2="34.8962" y2="21.1099"/>
+<path class="st0" d="M42.1603,20.1099v25.4062c0,0.8195-0.6644,1.4839-1.4839,1.4839H7.3236c-0.8195,0-1.4839-0.6644-1.4839-1.4839
+	V2.4839C5.8397,1.6644,6.5041,1,7.3236,1h33.3529c0.8195,0,1.4839,0.6644,1.4839,1.4839V11.62c0,0.8195-0.6644,1.4839-1.4839,1.4839
+	H5.8397"/>
+</svg>

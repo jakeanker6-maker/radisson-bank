@@ -1,0 +1,33 @@
+<svg class="community-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#037dff;stroke-width:2;}
+</style>
+<g id="Group_14624" transform="translate(-82.905 -94.847)">
+	<g id="Group_14623">
+		<path id="Path_10415" class="st0" d="M87.9,107.9h24.2v39.2H87.9V107.9z"/>
+		<rect id="Rectangle_2981" x="118.5" y="129.1" class="st1" width="24.4" height="18"/>
+		<g id="Group_14618">
+			<rect id="Rectangle_2983" x="91.6" y="111.9" class="st1" width="6.3" height="6.3"/>
+			<rect id="Rectangle_2984" x="102.3" y="111.9" class="st1" width="6.3" height="6.3"/>
+		</g>
+		<g id="Group_14619">
+			<rect id="Rectangle_2983-2" x="91.6" y="122.6" class="st1" width="6.3" height="6.3"/>
+			<rect id="Rectangle_2984-2" x="102.3" y="122.6" class="st1" width="6.3" height="6.3"/>
+		</g>
+		<g id="Group_14620">
+			<path id="Rectangle_2983-3" class="st1" d="M94.7,133.3L94.7,133.3c1.7,0,3.1,1.4,3.1,3.1l0,0v10.3h-6.3v-10.3
+				C91.6,134.7,92.9,133.3,94.7,133.3L94.7,133.3z"/>
+			<rect id="Rectangle_2984-3" x="102.3" y="133.3" class="st1" width="6.3" height="6.3"/>
+		</g>
+		<g id="Group_14622">
+			<rect id="Rectangle_2985" x="121.9" y="133.3" class="st1" width="6.3" height="6.3"/>
+			<rect id="Rectangle_2986" x="132.7" y="134.2" class="st1" width="6.3" height="12.5"/>
+		</g>
+		<rect id="Rectangle_2987" x="116.4" y="124.8" class="st1" width="28.6" height="4.2"/>
+	</g>
+	<path id="Path_10416" class="st2" d="M83.2,147.2h65"/>
+</g>
+</svg>

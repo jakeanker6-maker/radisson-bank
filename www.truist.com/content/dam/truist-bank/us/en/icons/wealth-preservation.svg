@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 65 65">
+  <g id="icon-cfl-wealth-preservation-v2" transform="translate(-867 -6788)">
+    <rect id="Rectangle_5364" data-name="Rectangle 5364" width="65" height="65" transform="translate(867 6788)" fill="#ffd8d8" opacity="0.002"/>
+    <g id="Group_17506" data-name="Group 17506" transform="translate(-1350.735 5403.583)">
+      <path id="Path_12425" data-name="Path 12425" d="M2317.565,1437.272a56.981,56.981,0,0,0-5.006-5.548" transform="translate(-52.133 -27.179)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+      <path id="Path_12426" data-name="Path 12426" d="M2239.344,1431.724s-15.455,17.613-15.6,27.966,4.553,12.226,7.052,13.8,8.928,2.1,8.928,2.1h21.156s6-.225,8.928-2.4,7.877-5.477,6.077-15.38a53.8,53.8,0,0,0-6.963-15.638" transform="translate(0 -27.179)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+      <rect id="Rectangle_5363" data-name="Rectangle 5363" width="27.218" height="5.321" rx="2.661" transform="translate(2236.531 1399.132)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      <g id="Group_17506-2" data-name="Group 17506" transform="translate(2241.432 1385.416)">
+        <path id="Path_12427" data-name="Path 12427" d="M2275.256,1380.555h-8.614s-1.027,5.777,5.145,13.716" transform="translate(-2266.578 -1380.555)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+        <path id="Path_12428" data-name="Path 12428" d="M2287.586,1380.555h8.614s1.027,5.777-5.144,13.716" transform="translate(-2278.908 -1380.555)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+      <g id="Group_17507" data-name="Group 17507" transform="translate(2236.712 1390.396)">
+        <path id="Path_12429" data-name="Path 12429" d="M2260.463,1392.611h-5.312s-.065,4.285,4.167,8.679" transform="translate(-2255.151 -1392.611)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+      <g id="Group_17508" data-name="Group 17508" transform="translate(2258.023 1390.396)">
+        <path id="Path_12430" data-name="Path 12430" d="M2306.742,1392.611h5.343a.081.081,0,0,1,.083.083c-.017.615-.278,4.56-4.166,8.6" transform="translate(-2306.742 -1392.611)" fill="none" stroke="#037dff" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+      <g id="Group_17509" data-name="Group 17509" transform="translate(2244.826 1416.335)">
+        <path id="Path_12431" data-name="Path 12431" d="M2284.809,1469.213q-.46-3.227-4.768-3.4t-4.8,3.4q0,3.345,4.784,3.885t5.109,3.393a4.209,4.209,0,0,1-2.959,4.389c-3.126,1.29-7.774-.5-7.354-4.143" transform="translate(-2274.793 -1463.516)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        <line id="Line_2733" data-name="Line 2733" y2="2.185" transform="translate(5.369)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        <line id="Line_2734" data-name="Line 2734" y2="2.185" transform="translate(5.369 18.21)" fill="none" stroke="#037dff" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 64 60.64">
+  <!-- Generator: Adobe Illustrator 29.2.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 116)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #b0e0e2;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <line class="st0" x1="62.45" y1="23.85" x2="62.4" y2="51.16"/>
+  <path class="st0" d="M64,59.14H6.34c-2.67,0-4.84-2.17-4.84-4.84v-30.39c0-2.65,2.15-4.8,4.81-4.8h51.28c2.62,0,4.87,2.12,4.87,4.74"/>
+  <path class="st0" d="M56.02,19.11H7.91l.04-16.05c0-.93.67-1.56,1.6-1.56h11.02l6.28,6.38,27.51.03c.92,0,1.66.74,1.66,1.66v9.54Z"/>
+  <line class="st0" x1="9.55" y1="38.34" x2="33.6" y2="38.34"/>
+  <line class="st0" x1="9.54" y1="49.55" x2="33.59" y2="49.55"/>
+  <path class="st0" d="M53.25,32.27l-5.24,5.41c-.81.83-2.13.84-2.95.04l-2.38-2.21"/>
+  <path class="st0" d="M53.25,43.56l-5.24,5.41c-.81.83-2.13.84-2.95.04l-2.38-2.21"/>
+</svg>

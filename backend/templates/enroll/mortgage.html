@@ -1,0 +1,107 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistenrollment-wizard">
+    <h1>Apply for a Mortgage</h1>
+    
+    <div class="-truiststeps">
+        <span class="-truiststep active">1. Loan Type</span>
+        <span class="-truiststep">2. Property</span>
+        <span class="-truiststep">3. Details</span>
+        <span class="-truiststep">4. Review</span>
+    </div>
+    
+    <form id="-truistenrollment-form">
+        <div class="-truistform-step" id="-truiststep-1">
+            <h2>Select Loan Type</h2>
+            <div class="-truistform-group">
+                <select name="type">
+                    <option value="purchase">Purchase a Home</option>
+                    <option value="refinance">Refinance Existing Mortgage</option>
+                    <option value="first_time">First-Time Homebuyer</option>
+                    <option value="fha">FHA Loan</option>
+                    <option value="va">VA Loan</option>
+                    <option value="doctor">Doctor Loan</option>
+                </select>
+            </div>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-2" style="display:none;">
+            <h2>Property Information</h2>
+            <div class="-truistform-group">
+                <label>Property Type</label>
+                <select name="property_type">
+                    <option value="primary">Primary Residence</option>
+                    <option value="secondary">Secondary Home</option>
+                    <option value="investment">Investment Property</option>
+                </select>
+            </div>
+            <div class="-truistform-group">
+                <label>Property Value ($)</label>
+                <input type="number" name="property_value" value="350000" min="50000" step="5000">
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-3" style="display:none;">
+            <h2>Loan Details</h2>
+            <div class="-truistform-group">
+                <label>Loan Amount ($)</label>
+                <input type="number" name="loan_amount" value="280000" min="50000" step="5000">
+            </div>
+            <div class="-truistform-group">
+                <label>Down Payment ($)</label>
+                <input type="number" name="down_payment" value="70000" min="0" step="5000">
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-4" style="display:none;">
+            <h2>Review Your Application</h2>
+            <p>Current rates: 6.75% - 7.25% APR</p>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-submit" onclick="submitEnrollment()">Submit Application</button>
+        </div>
+    </form>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+
+function showStep(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step-' + i).style.display = (i === step) ? 'block' : 'none';
+    }
+}
+
+function nextStep() { if (currentStep < totalSteps) { currentStep++; showStep(currentStep); } }
+function prevStep() { if (currentStep > 1) { currentStep--; showStep(currentStep); } }
+
+function submitEnrollment() {
+    const form = document.getElementById('enrollment-form');
+    const formData = new FormData(form);
+    fetch('/api/enroll/mortgage', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            type: formData.get('type'),
+            property_type: formData.get('property_type'),
+            property_value: parseFloat(formData.get('property_value')),
+            loan_amount: parseFloat(formData.get('loan_amount')),
+            down_payment: parseFloat(formData.get('down_payment'))
+        })
+    })
+    .then(res => res.json())
+    .then(result => {
+        alert('Application submitted! ID: ' + result.application_id);
+        window.location.href = '/my-services';
+    });
+}
+
+showStep(1);
+</script>
+{% endblock %}

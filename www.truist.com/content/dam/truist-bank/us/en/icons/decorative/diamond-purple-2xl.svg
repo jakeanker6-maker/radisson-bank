@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="diamond" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" style="enable-background:new 0 0 48 48;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-miterlimit:10;}
+</style>
+<path class="st0" d="M8.2093,26.3375l14.0412,19.7543c0.8557,1.2038,2.6432,1.2038,3.4989,0l17.4841-24.598l3.3311-4.6865
+	c0.586-0.8245,0.58-1.9311-0.0151-2.7492L37.0508,1H10.9454L1.4502,14.0585c-0.5948,0.818-0.6007,1.9244-0.0148,2.7488
+	l3.2998,4.6424"/>
+<line class="st0" x1="1" y1="15.4275" x2="46.9915" y2="15.4275"/>
+<polyline class="st0" points="24,46.9939 35.0232,15.4275 26.6916,1 "/>
+<polyline class="st0" points="21.3046,1 12.9768,15.4275 24,46.9939 "/>
+</svg>

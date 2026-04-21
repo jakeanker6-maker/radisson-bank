@@ -1,0 +1,166 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistenrollment-wizard">
+    <h1>Open a Checking Account</h1>
+    
+    <div class="-truiststeps">
+        <span class="-truiststep active">1. Select Account</span>
+        <span class="-truiststep">2. Personal Info</span>
+        <span class="-truiststep">3. Funding</span>
+        <span class="-truiststep">4. Review</span>
+    </div>
+    
+    <form id="-truistenrollment-form">
+        <div class="-truistform-step" id="-truiststep-1">
+            <h2>Choose Your Account</h2>
+            <div class="-truistaccount-options">
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Radisson One Checking" checked>
+                    <h3>Radisson One Checking</h3>
+                    <p class="-truistfee">$12/month (waivable)</p>
+                    <ul>
+                        <li>No overdraft fees</li>
+                        <li>Free ATM access</li>
+                        <li>Mobile deposit</li>
+                    </ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Radisson Confidence">
+                    <h3>Radisson Confidence</h3>
+                    <p class="-truistfee">$0/month</p>
+                    <ul>
+                        <li>No overdraft possible</li>
+                        <li>For rebuilding credit</li>
+                    </ul>
+                </label>
+                <label class="-truistaccount-card">
+                    <input type="radio" name="type" value="Premier Banking">
+                    <h3>Premier Banking</h3>
+                    <p class="-truistfee">$25/month</p>
+                    <ul>
+                        <li>Dedicated banker</li>
+                        <li>Premium rewards</li>
+                    </ul>
+                </label>
+            </div>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-2" style="display:none;">
+            <h2>Personal Information</h2>
+            <div class="-truistform-group">
+                <label>Initial Deposit Amount</label>
+                <input type="number" name="initial_deposit" value="0" min="0" step="0.01">
+            </div>
+            <div class="-truistform-group">
+                <label>
+                    <input type="checkbox" name="overdraft_protection"> Add Overdraft Protection
+                </label>
+            </div>
+            <div class="-truistform-group">
+                <label>
+                    <input type="checkbox" name="debit_card" checked> Order Debit Card
+                </label>
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-3" style="display:none;">
+            <h2>Funding Your Account</h2>
+            <p>You can fund your new account via:</p>
+            <ul>
+                <li>Transfer from another Radisson account</li>
+                <li>External bank transfer (ACH)</li>
+                <li>Deposit a check by mobile app</li>
+            </ul>
+            <div class="-truistform-group">
+                <label>Initial Deposit Amount (confirm)</label>
+                <input type="number" name="confirm_deposit" value="0" min="0" step="0.01">
+            </div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-primary" onclick="nextStep()">Continue</button>
+        </div>
+        
+        <div class="-truistform-step" id="-truiststep-4" style="display:none;">
+            <h2>Review Your Application</h2>
+            <div id="-truistreview-summary"></div>
+            <button type="button" class="-truistbtn-secondary" onclick="prevStep()">Back</button>
+            <button type="button" class="-truistbtn-submit" onclick="submitEnrollment()">Submit Application</button>
+        </div>
+    </form>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+
+function showStep(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step-' + i).style.display = (i === step) ? 'block' : 'none';
+    }
+    document.querySelectorAll('.step').forEach((el, idx) => {
+        el.classList.toggle('active', idx < step);
+    });
+}
+
+function nextStep() {
+    if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+    }
+}
+
+function prevStep() {
+    if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+    }
+}
+
+function submitEnrollment() {
+    const form = document.getElementById('enrollment-form');
+    const formData = new FormData(form);
+    
+    const data = {
+        type: formData.get('type'),
+        initial_deposit: parseFloat(formData.get('initial_deposit') || '0'),
+        overdraft_protection: formData.has('overdraft_protection'),
+        debit_card: formData.has('debit_card')
+    };
+    
+    fetch('/api/enroll/checking', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+        alert('Application submitted! ID: ' + result.application_id);
+        window.location.href = '/my-services';
+    })
+    .catch(err => {
+        alert('Error submitting application');
+    });
+}
+
+showStep(1);
+</script>
+
+<style>
+.enrollment-wizard { max-width: 800px; margin: 0 auto; padding: 20px; }
+.enrollment-wizard .steps { display: flex; justify-content: space-between; margin-bottom: 30px; padding: 15px; background: #f5f5f5; border-radius: 8px; }
+.enrollment-wizard .step { flex: 1; text-align: center; padding: 10px; color: #666; }
+.enrollment-wizard .step.active { color: #B10000; font-weight: bold; }
+.enrollment-wizard .account-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0; }
+.enrollment-wizard .account-card { border: 2px solid #ddd; border-radius: 8px; padding: 20px; cursor: pointer; transition: all 0.2s; }
+.enrollment-wizard .account-card:hover { border-color: #B10000; }
+.enrollment-wizard .account-card input:checked + h3 { color: #B10000; }
+.enrollment-wizard .form-group { margin: 15px 0; }
+.enrollment-wizard .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.enrollment-wizard input[type="number"], .enrollment-wizard input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+.btn-primary, .btn-submit { background: #B10000; color: white; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin: 5px; }
+.btn-secondary { background: #666; color: white; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin: 5px; }
+</style>
+{% endblock %}

@@ -1,0 +1,22 @@
+<svg class="flexible-rates-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65" style="enable-background:new 0 0 65 65;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#037dff;stroke-width:2;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#037dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+</style>
+<g id="Group_16952" transform="translate(-81.904 -85.353)">
+	<path id="Path_9707" class="st0" d="M101.2,117.5h-4.7c-5,0-9.1,4.1-9.1,9.1c0,4.9,4,9.1,9,9.1H139"/>
+	<path id="Path_9708" class="st0" d="M90,99.2h40.9c5-0.1,9.1,4,9.2,9.1c0.1,5-4,9.1-9.1,9.2c-0.1,0-0.1,0-0.2,0h-4.2"/>
+	<path id="Path_9709" class="st1" d="M134.2,141l4.9-5.2l-4.9-5.2"/>
+	<path id="Path_9710" class="st1" d="M94.3,94.3l-4.8,5l4.8,5"/>
+	<g id="Group_14515">
+		<g id="Group_14514">
+			<circle id="Ellipse_1" class="st0" cx="110.1" cy="113.9" r="2.3"/>
+			<circle id="Ellipse_2" class="st0" cx="118" cy="121.9" r="2.3"/>
+			<line id="Line_2245" class="st1" x1="119" y1="112.9" x2="109.1" y2="122.7"/>
+		</g>
+		<path id="Path_9711" class="st1" d="M124.7,110.8c3.8,5.9,2.2,13.8-3.6,17.6c-5.9,3.8-13.8,2.2-17.6-3.6
+			c-3.8-5.9-2.2-13.8,3.6-17.6c4.8-3.1,11-2.7,15.3,1"/>
+	</g>
+</g>
+</svg>
