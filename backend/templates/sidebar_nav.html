@@ -1,4 +1,4 @@
-{% set category_map = {'checking': 'checking', 'savings': 'savings', 'credit-cards': 'credit-cards', 'mortgage': 'mortgage', 'loans': 'loans', 'business': 'small-business', 'support': 'support', 'personal': 'checking', 'personal banking': 'checking', 'business banking': 'small-business', 'bills': 'bills', 'lifestyle': 'lifestyle', 'home': 'home', 'my-services': 'my-services', 'my-accounts': 'my-accounts', 'transactions': 'transactions'} %}
+{% set category_map = {'checking': 'checking', 'savings': 'savings', 'credit-cards': 'credit-cards', 'mortgage': 'mortgage', 'loans': 'loans', 'business': 'small-business', 'support': 'support', 'personal': 'checking', 'personal banking': 'checking', 'business banking': 'small-business', 'bills': 'bills', 'lifestyle': 'lifestyle', 'home': 'home', 'my-services': 'my-services', 'my-accounts': 'my-accounts', 'transactions': 'transactions', 'transfers': 'transfers', 'payments': 'payments'} %}
 
 <!-- Overview - always shown -->
 <div class="-truistnav-category {% if active_view == 'home' %}active{% endif %}">
@@ -22,66 +22,72 @@
     </a>
 </div>
 
-<div class="-truistnav-category {% if active_view == 'my-services' %}active{% endif %}">
-    <a href="/my-services" class="-truistcategory-link {% if active_view == 'my-services' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="-truistcategory-name">My Services</span>
+<!-- Transfers Group -->
+<div class="-truistnav-group {% if active_view == 'transfers' %}active{% endif %}">
+    <button class="-truistnav-group-toggle {% if active_view == 'transfers' %}active{% endif %}" onclick="toggleNavGroup(this)">
+        <div class="-truistgroup-header">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11V9a4 4 0 0 1 4-4h14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 23l-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="-truistgroup-name">Transfers</span>
+        </div>
+        <svg class="-truistgroup-chevron" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <div class="-truistnav-group-items {% if active_view == 'transfers' %}expanded{% endif %}">
+        <a href="/dashboard/transfers/domestic" class="-truistnav-link {% if request.url.path == '/dashboard/transfers/domestic' %}active{% endif %}">Domestic Transfer</a>
+        <a href="/dashboard/transfers/foreign" class="-truistnav-link {% if request.url.path == '/dashboard/transfers/foreign' %}active{% endif %}">Foreign Transfer</a>
+    </div>
+</div>
+
+<!-- Loans Group -->
+<div class="-truistnav-group {% if active_view == 'loans' %}active{% endif %}">
+    <button class="-truistnav-group-toggle {% if active_view == 'loans' %}active{% endif %}" onclick="toggleNavGroup(this)">
+        <div class="-truistgroup-header">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="-truistgroup-name">Loans</span>
+        </div>
+        <svg class="-truistgroup-chevron" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <div class="-truistnav-group-items {% if active_view == 'loans' %}expanded{% endif %}">
+        <a href="/dashboard/loans/request" class="-truistnav-link {% if request.url.path == '/dashboard/loans/request' %}active{% endif %}">Request Loan</a>
+        <a href="/dashboard/loans/track" class="-truistnav-link {% if request.url.path == '/dashboard/loans/track' %}active{% endif %}">Track Loans</a>
+    </div>
+</div>
+
+<!-- Credit Cards - standalone -->
+<div class="-truistnav-category {% if active_view == 'credit-cards' %}active{% endif %}">
+    <a href="/dashboard/credit-cards" class="-truistcategory-link {% if active_view == 'credit-cards' %}active{% endif %}">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="-truistcategory-name">Credit Cards</span>
     </a>
 </div>
 
-{% for category, items in services.items() %}
-<div class="-truistnav-category {% if active_view == category %}active{% endif %}" data-category="{{ category }}">
-    {% if category == 'personal' %}
-    <a href="/dashboard/personal" class="-truistcategory-link {% if active_view == 'personal' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="-truistcategory-name">Personal</span>
-    </a>
-    <div class="-truistcategory-menu">
-        {% for service in services.personal %}
-        <button class="-truistnav-link" onclick="showServicePanel('personal', 'section-{{ service.name|lower|replace(' ', '-') }}')">{{ service.name }}</button>
-        {% endfor %}
+<!-- Payments Group -->
+<div class="-truistnav-group {% if active_view == 'payments' %}active{% endif %}">
+    <button class="-truistnav-group-toggle {% if active_view == 'payments' %}active{% endif %}" onclick="toggleNavGroup(this)">
+        <div class="-truistgroup-header">
+            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="1" y1="10" x2="23" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="-truistgroup-name">Payments</span>
+        </div>
+        <svg class="-truistgroup-chevron" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <div class="-truistnav-group-items {% if active_view == 'payments' %}expanded{% endif %}">
+        <a href="/dashboard/payments/bills" class="-truistnav-link {% if request.url.path == '/dashboard/payments/bills' %}active{% endif %}">Pay Bills</a>
+        <a href="/dashboard/payments/zelle" class="-truistnav-link {% if request.url.path == '/dashboard/payments/zelle' %}active{% endif %}">Zelle</a>
+        <a href="/dashboard/payments/cashapp" class="-truistnav-link {% if request.url.path == '/dashboard/payments/cashapp' %}active{% endif %}">CashApp</a>
     </div>
-    {% elif category == 'business' %}
-    <a href="/dashboard/business" class="-truistcategory-link {% if active_view == 'business' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="-truistcategory-name">Business</span>
-    </a>
-    <div class="-truistcategory-menu">
-        {% for service in services.business %}
-        <a href="{{ service.link }}" class="-truistnav-link">{{ service.name }}</a>
-        {% endfor %}
-    </div>
-    
-    {% elif category == 'bills' %}
-    <a href="/dashboard/bills" class="-truistcategory-link {% if active_view == 'bills' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8h10M7 12h10M7 16h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="-truistcategory-name">Bills</span>
-    </a>
-    <div class="-truistcategory-menu">
-        {% for service in services.bills %}
-        <button class="-truistnav-link" onclick="showServicePanel('bills', 'section-{{ service.name|lower|replace(' ', '-') }}')">{{ service.name }}</button>
-        {% endfor %}
-    </div>
-    {% elif category == 'lifestyle' %}
+</div>
+
+<!-- Lifestyle - standalone -->
+<div class="-truistnav-category {% if active_view == 'lifestyle' %}active{% endif %}">
     <a href="/dashboard/lifestyle" class="-truistcategory-link {% if active_view == 'lifestyle' %}active{% endif %}">
         <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         <span class="-truistcategory-name">Lifestyle</span>
     </a>
-    <div class="-truistcategory-menu">
-        {% for service in services.lifestyle %}
-        <button class="-truistnav-link" onclick="showServicePanel('lifestyle', 'section-{{ service.name|lower|replace(' ', '-') }}')">{{ service.name }}</button>
-        {% endfor %}
-    </div>
-    {% elif category == 'support' %}
+</div>
+
+<!-- Support - standalone -->
+<div class="-truistnav-category {% if active_view == 'support' %}active{% endif %}">
     <a href="/dashboard/support" class="-truistcategory-link {% if active_view == 'support' %}active{% endif %}">
         <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9a3 3 0 1 1 2.5 2.24c-.75.37-1.25 1.01-1.25 1.76v1h2v-.75c0-.5.25-.95.75-1.25A2.5 2.5 0 0 0 14 9c0-1.38-1.12-2.5-2.5-2.5S9 7.62 9 9z" fill="currentColor"/></svg>
         <span class="-truistcategory-name">Support</span>
     </a>
-    <div class="-truistcategory-menu">
-        {% for service in services.support %}
-        <a href="{{ service.link }}" class="-truistnav-link">{{ service.name }}</a>
-        {% endfor %}
-    </div>
-    {% endif %}
 </div>
-{% endfor %}
