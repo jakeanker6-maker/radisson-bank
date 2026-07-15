@@ -22,6 +22,9 @@ from routers.enroll import router as enroll_router
 from routers.services import router as services_router
 from routers.transactions import router as transactions_router
 from routers.admin import router as admin_router
+from routers.transfers import router as transfers_router
+from routers.payments import router as payments_router
+from routers.admin_transfers import router as admin_transfers_router
 
 
 # Load route mappings
@@ -56,10 +59,24 @@ app.include_router(enroll_router, tags=["enrollment"])
 app.include_router(services_router, tags=["services"])
 app.include_router(transactions_router, tags=["transactions"])
 app.include_router(admin_router, tags=["admin"])
+app.include_router(transfers_router, tags=["transfers"])
+app.include_router(payments_router, tags=["payments"])
+app.include_router(admin_transfers_router, tags=["admin-transfers"])
+
+
+@app.on_event("startup")
+async def startup_event():
+    await db.connect()
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    await db.disconnect()
+
 
 # Mount static files for dashboard
-app.mount("/static/dashboard", StaticFiles(directory="../www.truist.com/dashboard"), name="dashboard_static")
-app.mount("/static/content", StaticFiles(directory="../www.truist.com/content"), name="content_static")
+app.mount("/site/dashboard", StaticFiles(directory="../www.truist.com/dashboard"), name="dashboard_static")
+app.mount("/content", StaticFiles(directory="../www.truist.com/content"), name="content_static")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 PUBLIC_DIR = Path("/home/taliban/websites/radisson-bank/www.truist.com")
@@ -173,6 +190,17 @@ async def serve_page(full_path: str, request: Request):
     if full_path.endswith('.html'):
         clean_url = full_path[:-5]
         return RedirectResponse(url=clean_url, status_code=301)
+
+    # Redirect short URLs to full credit-cards URLs
+    short_to_full = {
+        '/future': '/credit-cards/future',
+        '/enjoy-beyond': '/credit-cards/enjoy-beyond',
+        '/enjoy-travel': '/credit-cards/enjoy-travel',
+        '/enjoy-cash': '/credit-cards/enjoy-cash',
+        '/enjoy-cash-secured': '/credit-cards/enjoy-cash-secured',
+    }
+    if full_path in short_to_full:
+        return RedirectResponse(url=short_to_full[full_path], status_code=301)
 
     # Check if this is a static file request (has extension other than .html)
     if '.' in full_path.split('/')[-1] and not full_path.endswith('.html'):
