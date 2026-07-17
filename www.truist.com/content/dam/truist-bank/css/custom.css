@@ -1280,12 +1280,12 @@ flex: 1;
 }
 
 .bg-clear .sign-in-form a {
-    color: var(--truDawn400);
+    color: #012d5c;
 }
 
 .bg-clear .sign-in-form a:hover,
 .bg-clear .sign-in-form a:focus {
-    color: var(--truDawn200);
+    color: #023a6b;
 }
 
 .bg-clear .tru-clr-ntrl-wht-bg .splide__slide .item-slider-card-link,
@@ -1893,4 +1893,1030 @@ body.mm-article .truist-hero .container .eyebrow, body.mm-article .truist-hero .
 /* End Release 10.03.25 */
 
 footer #footer-section-disclosure .accordion .btn {top: -4.9rem;}
+
+/* ========================================
+   RADISSON BANK RESPONSIVE UI/UX FIXES
+   Mobile-First Comprehensive Responsive Design
+   Last Updated: April 2026
+   ======================================== */
+
+/* ========================================
+   1. GLOBAL RESPONSIVE FOUNDATIONS
+   ======================================== */
+
+/* Ensure box-sizing border-box for all elements */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Improve text rendering on all devices */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Prevent text size adjustment on orientation change */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/* Improve tap highlighting on mobile */
+a, button, input, select, textarea {
+    -webkit-tap-highlight-color: rgba(3, 125, 255, 0.2);
+}
+
+/* ========================================
+   2. MOBILE HEADER & NAVIGATION (320px+)
+   ======================================== */
+
+/* Mobile Header - Base Styles (320px and up) */
+@media (max-width: 1023px) {
+    /* Global header container */
+    .global-header {
+        padding: 8px 12px;
+        position: relative;
+        z-index: 1000;
+    }
+
+    /* Main navigation container - use flexbox for better control */
+    .global-nav.navbar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 !important;
+        min-height: 56px;
+        gap: 8px;
+    }
+
+    /* Hamburger menu - always on left */
+    .navbar-toggler {
+        order: 1;
+        margin-right: 0;
+        padding: 10px;
+        flex-shrink: 0;
+        border: none;
+        background: transparent;
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Ensure hamburger icon is visible and properly sized */
+    .navbar-toggler .tru-burger-box {
+        width: 24px;
+        height: 20px;
+        display: inline-block;
+        position: relative;
+    }
+
+    .navbar-toggler .tru-burger-inner,
+    .navbar-toggler .tru-burger-inner::before,
+    .navbar-toggler .tru-burger-inner::after {
+        width: 24px;
+        height: 3px;
+        background-color: #037dff;
+        border-radius: 2px;
+    }
+
+    /* Mobile logo - centered */
+    .global-nav.navbar .mobile-logo {
+        order: 2;
+        max-width: 110px;
+        flex-shrink: 0;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+    }
+
+    .global-nav.navbar .mobile-logo img {
+        max-height: 36px;
+        width: auto;
+        height: auto;
+    }
+
+    /* Open Account button - flexible sizing */
+    .global-nav.navbar #open-act-mobile {
+        order: 3;
+        position: relative !important;
+        flex-shrink: 0;
+        margin-right: 4px;
+        display: none; /* Hidden on very small screens */
+    }
+
+    .global-nav.navbar #open-act-mobile .btn {
+        font-size: 1.3rem !important;
+        padding: 10px 12px !important;
+        white-space: nowrap;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    /* Sign in button */
+    .global-nav.navbar .mobile-user-account,
+    .global-nav.navbar .signIn-btn {
+        order: 4;
+        flex-shrink: 0;
+        font-size: 1.3rem !important;
+        padding: 10px 14px !important;
+        white-space: nowrap;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    /* Ensure adequate spacing between header elements */
+    .global-nav.navbar > * {
+        margin: 0 2px;
+    }
+
+    /* Mobile navigation dropdown - full width */
+    .navbar-mobile-container {
+        width: 100%;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        background: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Mobile navigation collapse states */
+    .navbar-collapse.collapse {
+        display: none !important;
+    }
+
+    .navbar-collapse.collapse.show {
+        display: block !important;
+    }
+
+    .navbar-collapse {
+        width: 100%;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+
+    /* Hamburger animation when menu is open */
+    .navbar-toggler[aria-expanded="true"] .tru-burger-inner {
+        background-color: transparent !important;
+    }
+
+    .navbar-toggler[aria-expanded="true"] .tru-burger-inner::before {
+        transform: rotate(45deg) translateY(0);
+    }
+
+    .navbar-toggler[aria-expanded="true"] .tru-burger-inner::after {
+        transform: rotate(-45deg) translateY(0);
+    }
+
+    /* Mobile navigation styling when open */
+    .navbar-collapse.show {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+        padding: 20px 0;
+    }
+
+    /* Mobile navigation items */
+    .navbar-collapse .navbar-nav {
+        width: 100%;
+    }
+
+    .navbar-collapse .nav-item {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .navbar-collapse .nav-link {
+        padding: 16px 20px;
+        font-size: 1.6rem;
+        color: #333;
+        display: block;
+    }
+
+    .navbar-collapse .nav-link:hover,
+    .navbar-collapse .nav-link:focus {
+        background-color: #f8f9fa;
+        color: #037dff;
+    }
+}
+
+/* Small Mobile Devices (320px - 374px) */
+@media (max-width: 374px) {
+    .global-nav.navbar {
+        gap: 4px;
+        padding: 0 8px !important;
+    }
+
+    .global-nav.navbar .mobile-logo {
+        max-width: 90px;
+    }
+
+    .global-nav.navbar .mobile-logo img {
+        max-height: 32px;
+    }
+
+    /* Hide "Open Account" text, show icon only on very small screens */
+    .global-nav.navbar #open-act-mobile .btn {
+        font-size: 0 !important;
+        padding: 10px !important;
+        width: 44px;
+    }
+
+    .global-nav.navbar #open-act-mobile .btn::before {
+        content: "+";
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .global-nav.navbar .signIn-btn {
+        font-size: 1.2rem !important;
+        padding: 8px 10px !important;
+    }
+
+    .navbar-toggler {
+        padding: 8px;
+    }
+}
+
+/* Standard Mobile (375px - 767px) */
+@media (min-width: 375px) and (max-width: 767px) {
+    .global-header {
+        padding: 10px 16px;
+    }
+
+    .global-nav.navbar {
+        min-height: 60px;
+        gap: 8px;
+    }
+
+    .global-nav.navbar .mobile-logo {
+        max-width: 120px;
+    }
+
+    .global-nav.navbar .mobile-logo img {
+        max-height: 38px;
+    }
+
+    /* Show Open Account button on standard mobile */
+    .global-nav.navbar #open-act-mobile {
+        display: block !important;
+    }
+
+    .global-nav.navbar #open-act-mobile .btn {
+        font-size: 1.4rem !important;
+        padding: 10px 14px !important;
+    }
+
+    .global-nav.navbar .signIn-btn {
+        font-size: 1.4rem !important;
+        padding: 10px 14px !important;
+    }
+}
+
+/* Large Mobile / Small Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .global-header {
+        padding: 12px 20px;
+    }
+
+    .global-nav.navbar {
+        min-height: 64px;
+        gap: 12px;
+    }
+
+    .global-nav.navbar .mobile-logo {
+        max-width: 140px;
+    }
+
+    .global-nav.navbar .mobile-logo img {
+        max-height: 42px;
+    }
+
+    .global-nav.navbar #open-act-mobile {
+        display: block !important;
+        margin-right: 8px;
+    }
+
+    .global-nav.navbar #open-act-mobile .btn,
+    .global-nav.navbar .signIn-btn {
+        font-size: 1.5rem !important;
+        padding: 12px 18px !important;
+    }
+}
+
+/* ========================================
+   3. HERO SECTION RESPONSIVE DESIGN
+   ======================================== */
+
+/* Hero Section - Mobile First (320px+) */
+@media (max-width: 1023px) {
+    /* Hero container */
+    .hero-login-template,
+    .herobanner {
+        min-height: 400px;
+        background-size: cover !important;
+        background-position: center center !important;
+        position: relative;
+    }
+
+    .jumbotron {
+        padding: 20px 16px !important;
+        margin-bottom: 0 !important;
+        background: transparent;
+    }
+
+    /* Hero text container */
+    .herobanner .hero-text,
+    .hero-login--image .hero-text,
+    .hero-content {
+        padding: 20px 16px !important;
+        max-width: 100%;
+    }
+
+    /* Hero title - fluid typography */
+    .herobanner .hero-title,
+    .hero-login--image .hero-title,
+    .hero-content .hero-title {
+        font-size: clamp(2.4rem, 5vw, 3.6rem) !important;
+        line-height: 1.2em !important;
+        margin-bottom: 16px !important;
+        font-weight: 200;
+        word-break: break-word;
+        hyphens: auto;
+    }
+
+    /* Hero subtitle */
+    .herobanner .hero-subtitle,
+    .hero-login--image .hero-subtitle,
+    .hero-content .hero-subtitle {
+        font-size: clamp(1.6rem, 3.5vw, 2rem) !important;
+        line-height: 1.3em !important;
+        margin-bottom: 20px !important;
+        word-break: break-word;
+    }
+
+    /* Hero description/body text */
+    .herobanner .hero-description,
+    .hero-login--image .hero-description,
+    .hero-content .hero-rte-text p {
+        font-size: 1.6rem !important;
+        line-height: 1.5em !important;
+        margin-bottom: 24px !important;
+    }
+
+    /* Hero buttons - touch-friendly */
+    .herobanner .btn,
+    .hero-login--image .btn,
+    .hero-btn-container .btn {
+        display: inline-block;
+        width: auto !important;
+        min-width: 160px;
+        max-width: 100%;
+        margin: 8px 8px 8px 0 !important;
+        font-size: 1.6rem !important;
+        padding: 14px 28px !important;
+        min-height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.2s ease;
+    }
+
+    /* Stack buttons on very small screens */
+    .hero-btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .hero-btn-container .btn {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    /* Hero image optimization */
+    .herobanner .hero-image,
+    .hero-login--image .hero-image,
+    .hero-login-template {
+        min-height: 400px;
+        max-height: 500px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* Login widget in hero */
+    .hero-login-right-container,
+    .sign-in-form {
+        width: 100%;
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+    }
+}
+
+/* Small Mobile Hero (320px - 374px) */
+@media (max-width: 374px) {
+    .jumbotron {
+        padding: 16px 12px !important;
+    }
+
+    .herobanner .hero-text,
+    .hero-login--image .hero-text {
+        padding: 16px 12px !important;
+    }
+
+    .herobanner .hero-title,
+    .hero-login--image .hero-title {
+        font-size: 2.4rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    .herobanner .hero-subtitle,
+    .hero-login--image .hero-subtitle {
+        font-size: 1.6rem !important;
+    }
+
+    .hero-btn-container .btn {
+        font-size: 1.5rem !important;
+        padding: 12px 20px !important;
+        min-height: 44px;
+    }
+}
+
+/* Standard Mobile Hero (375px - 767px) */
+@media (min-width: 375px) and (max-width: 767px) {
+    .hero-login-template,
+    .herobanner {
+        min-height: 450px;
+    }
+
+    .herobanner .hero-title,
+    .hero-login--image .hero-title {
+        font-size: 2.8rem !important;
+    }
+
+    .herobanner .hero-subtitle,
+    .hero-login--image .hero-subtitle {
+        font-size: 1.8rem !important;
+    }
+
+    /* Allow horizontal button layout on larger mobiles */
+    .hero-btn-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .hero-btn-container .btn {
+        width: auto;
+        min-width: 140px;
+        flex: 1 1 auto;
+    }
+}
+
+/* Tablet Hero (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero-login-template,
+    .herobanner {
+        min-height: 500px;
+    }
+
+    .jumbotron {
+        padding: 30px 24px !important;
+    }
+
+    .herobanner .hero-text,
+    .hero-login--image .hero-text {
+        padding: 30px 24px !important;
+    }
+
+    .herobanner .hero-title,
+    .hero-login--image .hero-title {
+        font-size: 3.6rem !important;
+    }
+
+    .herobanner .hero-subtitle,
+    .hero-login--image .hero-subtitle {
+        font-size: 2rem !important;
+    }
+
+    .hero-btn-container {
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .hero-btn-container .btn {
+        width: auto;
+        min-width: 180px;
+    }
+}
+
+/* ========================================
+   4. TYPOGRAPHY RESPONSIVE SCALING
+   ======================================== */
+
+/* Base font size - mobile first */
+body {
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
+
+/* Headings - fluid typography */
+@media (max-width: 767px) {
+    h1, .h1 {
+        font-size: clamp(2.8rem, 6vw, 3.6rem);
+        line-height: 1.2em;
+    }
+
+    h2, .h2 {
+        font-size: clamp(2.4rem, 5vw, 3rem);
+        line-height: 1.25em;
+    }
+
+    h3, .h3 {
+        font-size: clamp(2rem, 4vw, 2.4rem);
+        line-height: 1.3em;
+    }
+
+    h4, .h4 {
+        font-size: clamp(1.8rem, 3.5vw, 2rem);
+        line-height: 1.3em;
+    }
+
+    h5, .h5,
+    h6, .h6 {
+        font-size: 1.6rem;
+        line-height: 1.4em;
+    }
+
+    /* Body text - ensure minimum 16px for readability */
+    p, li, td, th {
+        font-size: 1.6rem;
+        line-height: 1.5em;
+    }
+
+    /* Small text - never below 14px */
+    small, .small-text {
+        font-size: 1.4rem;
+        line-height: 1.4em;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    h1, .h1 {
+        font-size: 4.2rem;
+        line-height: 1.2em;
+    }
+
+    h2, .h2 {
+        font-size: 3.2rem;
+        line-height: 1.25em;
+    }
+
+    h3, .h3 {
+        font-size: 2.6rem;
+        line-height: 1.3em;
+    }
+
+    h4, .h4 {
+        font-size: 2.2rem;
+        line-height: 1.3em;
+    }
+
+    p, li {
+        font-size: 1.8rem;
+        line-height: 1.5em;
+    }
+}
+
+/* ========================================
+   5. TOUCH TARGET OPTIMIZATION
+   ======================================== */
+
+/* Ensure all interactive elements meet minimum 44x44px touch target */
+@media (max-width: 1023px) {
+    a, button, input[type="button"], input[type="submit"],
+    input[type="reset"], select, .btn, .dropdown-toggle {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+    }
+
+    /* Links within text can be smaller but still tappable */
+    p a, li a {
+        min-height: auto;
+        min-width: auto;
+        padding: 4px 2px;
+        display: inline-block;
+    }
+
+    /* Form inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="number"],
+    textarea,
+    select {
+        min-height: 48px;
+        font-size: 1.6rem;
+        padding: 12px 16px;
+        border-radius: 8px;
+    }
+
+    /* Increase tap area spacing between adjacent buttons */
+    .btn-group .btn,
+    .button-group .btn {
+        margin: 8px 4px;
+    }
+
+    /* Navigation links */
+    .navbar-nav .nav-link,
+    .dropdown-item {
+        min-height: 48px;
+        padding: 12px 16px;
+        font-size: 1.6rem;
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* ========================================
+   6. IMAGE & MEDIA RESPONSIVE OPTIMIZATION
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Fluid images */
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Prevent layout shift during image load */
+    img[width][height] {
+        aspect-ratio: attr(width) / attr(height);
+    }
+
+    /* Card images */
+    .card img,
+    .staticcard img,
+    .staticcardv2 img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 12px 12px 0 0;
+    }
+
+    /* Video embeds - maintain aspect ratio */
+    iframe,
+    video,
+    embed {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Background images - optimization */
+    .hero-login-template,
+    .herobanner,
+    [style*="background-image"] {
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+/* ========================================
+   7. LAYOUT & SPACING MOBILE OPTIMIZATION
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Container padding */
+    .container,
+    .container-fluid {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Section spacing */
+    section,
+    .section {
+        padding: 30px 16px;
+        margin-bottom: 20px;
+    }
+
+    /* Grid layouts - stack on mobile */
+    .aem-Grid > .aem-GridColumn,
+    .row > [class*="col-"] {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-bottom: 20px;
+    }
+
+    /* Card spacing */
+    .card,
+    .staticcard,
+    .staticcardv2 {
+        margin-bottom: 20px;
+        width: 100% !important;
+    }
+
+    /* Remove excessive margins on mobile */
+    .mb-5, .my-5 {
+        margin-bottom: 2rem !important;
+    }
+
+    .mt-5, .my-5 {
+        margin-top: 2rem !important;
+    }
+}
+
+/* ========================================
+   8. ACCESSIBILITY ENHANCEMENTS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Focus indicators - must be visible */
+    a:focus,
+    button:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: 3px solid #037dff;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    /* Skip to main content link */
+    .skip-to-main,
+    .skipcontent {
+        position: absolute;
+        left: -9999px;
+        z-index: 999;
+    }
+
+    .skip-to-main:focus,
+    .skipcontent:focus {
+        left: 0;
+        top: 0;
+        background: #037dff;
+        color: #fff;
+        padding: 12px 20px;
+        text-decoration: none;
+    }
+
+    /* Ensure sufficient color contrast */
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    /* Readable link text */
+    a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+    }
+
+    a:hover,
+    a:focus {
+        text-decoration-thickness: 2px;
+    }
+}
+
+/* ========================================
+   9. PERFORMANCE & LOADING OPTIMIZATIONS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Reduce animations on mobile for performance */
+    * {
+        animation-duration: 0.3s !important;
+        transition-duration: 0.2s !important;
+    }
+
+    /* Optimize scrolling performance */
+    .navbar-mobile-container,
+    .dropdown-menu,
+    .modal {
+        -webkit-overflow-scrolling: touch;
+        will-change: transform;
+    }
+
+    /* Lazy loading placeholder */
+    .js-lazy-image:not([src]) {
+        background: #f0f0f0;
+        min-height: 200px;
+    }
+}
+
+/* ========================================
+   10. UTILITY CLASSES FOR RESPONSIVE DESIGN
+   ======================================== */
+
+/* Hide/show elements based on viewport */
+@media (max-width: 767px) {
+    .hide-mobile,
+    .d-mobile-none {
+        display: none !important;
+    }
+
+    .show-mobile {
+        display: block !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hide-tablet {
+        display: none !important;
+    }
+
+    .show-tablet {
+        display: block !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hide-desktop {
+        display: none !important;
+    }
+
+    .show-desktop {
+        display: block !important;
+    }
+
+    .hide-mobile,
+    .hide-tablet {
+        display: block !important;
+    }
+}
+
+/* Text alignment responsive */
+@media (max-width: 767px) {
+    .text-mobile-center {
+        text-align: center !important;
+    }
+
+    .text-mobile-left {
+        text-align: left !important;
+    }
+}
+
+/* ========================================
+   11. FORMS & INPUT MOBILE OPTIMIZATION
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Form groups */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    /* Labels */
+    label {
+        font-size: 1.6rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    /* Input fields - prevent zoom on iOS */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="number"],
+    textarea,
+    select {
+        font-size: 16px; /* Prevents iOS zoom */
+        -webkit-appearance: none;
+        appearance: none;
+        border: 2px solid #d0d0d0;
+        border-radius: 8px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #037dff;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(3, 125, 255, 0.1);
+    }
+
+    /* Checkboxes and radios - larger touch targets */
+    input[type="checkbox"],
+    input[type="radio"] {
+        width: 24px;
+        height: 24px;
+        margin-right: 12px;
+    }
+
+    /* Select dropdowns */
+    select {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path fill="%23333" d="M0 0l6 8 6-8z"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 40px;
+    }
+
+    /* Form buttons */
+    .form-group .btn,
+    form .btn {
+        width: 100%;
+        margin-top: 12px;
+    }
+}
+
+/* ========================================
+   12. TABLES RESPONSIVE HANDLING
+   ======================================== */
+
+@media (max-width: 767px) {
+    /* Stack table rows */
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Alternative: Card-style tables */
+    .table-responsive-mobile {
+        display: block;
+    }
+
+    .table-responsive-mobile thead {
+        display: none;
+    }
+
+    .table-responsive-mobile tr {
+        display: block;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .table-responsive-mobile td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border: none;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table-responsive-mobile td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        margin-right: 12px;
+    }
+
+    .table-responsive-mobile td:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ========================================
+   13. PRINT STYLES
+   ======================================== */
+
+@media print {
+    /* Hide navigation and non-essential elements */
+    .global-nav,
+    .navbar,
+    .footer,
+    .skip-to-main,
+    .btn,
+    button {
+        display: none !important;
+    }
+
+    /* Optimize for printing */
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+    }
+
+    a {
+        text-decoration: underline;
+        color: #000;
+    }
+
+    a[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 10pt;
+    }
+}
 

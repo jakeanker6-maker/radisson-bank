@@ -1,0 +1,131 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Request a Loan</h1>
+    <p class="-truistview-description">Choose a loan product that fits your needs. Click "Make Request" to start your application.</p>
+</div>
+
+<div class="-truistloan-products-grid">
+    <div class="-truistloan-product-card">
+        <h3>Personal Loan</h3>
+        <p>Get funding for home improvements, debt consolidation, major purchases, or unexpected expenses.</p>
+        <div class="-truistloan-stats">
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">APR</div>
+                <div class="-truistloan-stat-value">6.99%-18.99%</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Amount</div>
+                <div class="-truistloan-stat-value">$2K-$50K</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Term</div>
+                <div class="-truistloan-stat-value">12-60 mo</div>
+            </div>
+        </div>
+        <button class="-truistbtn-primary" onclick="openLoanModal('Personal Loan')">Make Request</button>
+    </div>
+
+    <div class="-truistloan-product-card">
+        <h3>Auto Loan</h3>
+        <p>Finance your new or used vehicle with competitive rates and flexible terms.</p>
+        <div class="-truistloan-stats">
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">APR</div>
+                <div class="-truistloan-stat-value">4.99%-10.99%</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Amount</div>
+                <div class="-truistloan-stat-value">$7.5K-$100K</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Term</div>
+                <div class="-truistloan-stat-value">36-84 mo</div>
+            </div>
+        </div>
+        <button class="-truistbtn-primary" onclick="openLoanModal('Auto Loan')">Make Request</button>
+    </div>
+
+    <div class="-truistloan-product-card">
+        <h3>Mortgage</h3>
+        <p>Finance your dream home with competitive rates and flexible options for first-time buyers.</p>
+        <div class="-truistloan-stats">
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Rate</div>
+                <div class="-truistloan-stat-value">6.875%</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Down Payment</div>
+                <div class="-truistloan-stat-value">3%+</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Types</div>
+                <div class="-truistloan-stat-value">Conv/FHA/VA</div>
+            </div>
+        </div>
+        <button class="-truistbtn-primary" onclick="openLoanModal('Mortgage')">Make Request</button>
+    </div>
+
+    <div class="-truistloan-product-card">
+        <h3>HELOC</h3>
+        <p>Tap into your home equity with a revolving line of credit for major expenses.</p>
+        <div class="-truistloan-stats">
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">APR</div>
+                <div class="-truistloan-stat-value">7.50%</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Amount</div>
+                <div class="-truistloan-stat-value">$10K-$250K</div>
+            </div>
+            <div class="-truistloan-stat">
+                <div class="-truistloan-stat-label">Type</div>
+                <div class="-truistloan-stat-value">Revolving</div>
+            </div>
+        </div>
+        <button class="-truistbtn-primary" onclick="openLoanModal('HELOC')">Make Request</button>
+    </div>
+</div>
+
+<!-- Loan Request Modal -->
+<div id="loan-request-modal" class="-truistconnect-modal" style="display:none;">
+    <div class="-truistconnect-modal-content" style="max-width:500px;">
+        <span class="-truistclose" onclick="closeModalById('loan-request-modal')">&times;</span>
+        <h2 id="loan-modal-title">Request Loan</h2>
+        <input type="hidden" id="loan-type-field" value="">
+
+        <div class="-truistform-group">
+            <label for="loan-purpose">Purpose / Type</label>
+            <select id="loan-purpose">
+                <option value="debt_consolidation">Debt Consolidation</option>
+                <option value="home_improvement">Home Improvement</option>
+                <option value="major_purchase">Major Purchase</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <div class="-truistform-row">
+            <div class="-truistform-group">
+                <label for="loan-amount">Amount ($)</label>
+                <input type="number" id="loan-amount" placeholder="10000" min="100" step="100">
+            </div>
+            <div class="-truistform-group">
+                <label for="loan-term">Term (months)</label>
+                <select id="loan-term">
+                    <option value="12">12 months</option>
+                    <option value="24">24 months</option>
+                    <option value="36" selected>36 months</option>
+                    <option value="48">48 months</option>
+                    <option value="60">60 months</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="-truistform-actions">
+            <button class="-truistbtn-primary" onclick="submitLoanRequest()">Submit Application</button>
+            <button class="-truistbtn-secondary" onclick="closeModalById('loan-request-modal')">Cancel</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

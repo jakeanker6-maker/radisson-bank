@@ -265,3 +265,73 @@ class EnrolledAccountResponse(BaseModel):
 
     class Config:
         arbitrary_types_allowed = True
+
+
+# Wire Transfer Schemas
+class WireTransferCreate(BaseModel):
+    from_account_id: str = "ADMIN-TREASURY"
+    to_account_id: str
+    amount: float = Field(..., gt=0)
+    description: Optional[str] = None
+    reference_number: Optional[str] = None
+    category: str = "transfer"
+    merchant_name: Optional[str] = None
+
+class WireTransferUpdate(BaseModel):
+    amount: Optional[float] = Field(None, gt=0)
+    description: Optional[str] = None
+    status: Optional[str] = None
+
+class WireTransferResponse(BaseModel):
+    id: str
+    transfer_id: str
+    type: str  # "credit" or "debit"
+    source: str  # "admin" or "client"
+    from_account_id: str
+    to_account_id: str
+    amount: float
+    description: Optional[str]
+    admin_id: str
+    user_id: str
+    status: str
+    created_at: str
+    updated_at: str
+
+    class Config:
+        arbitrary_types_allowed = True
+
+# Notification Schemas
+class NotificationCreate(BaseModel):
+    title: str
+    message: str
+    type: str = "info"  # info, warning, alert
+    recipient_id: Optional[str] = None  # None = broadcast
+    is_broadcast: bool = False
+
+class NotificationUpdate(BaseModel):
+    title: Optional[str] = None
+    message: Optional[str] = None
+    type: Optional[str] = None
+
+class NotificationResponse(BaseModel):
+    id: str
+    title: str
+    message: str
+    type: str
+    recipient_id: Optional[str]
+    is_broadcast: bool
+    admin_id: str
+    read: bool
+    created_at: str
+
+    class Config:
+        arbitrary_types_allowed = True
+
+# Modify Balance
+class ModifyBalanceRequest(BaseModel):
+    account_id: str
+    new_balance: float
+    reason: Optional[str] = None
+    reference_number: Optional[str] = None
+    category: str = "transfer"
+    merchant_name: Optional[str] = None

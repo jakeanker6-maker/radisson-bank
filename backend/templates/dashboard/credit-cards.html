@@ -1,0 +1,126 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Credit Cards</h1>
+    <p class="-truistview-description">Manage your credit cards and explore new card products.</p>
+</div>
+
+<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;">Your Credit Cards</h2>
+<div class="-truistcredit-cards-grid" id="enrolled-cards-grid">
+    <p style="color:#9ca3af;">Loading...</p>
+</div>
+
+<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;margin-top:32px;">Explore Credit Cards</h2>
+<div class="-truistproduct-catalog-grid">
+    <div class="-truistproduct-catalog-card">
+        <h3>Enjoy Cash</h3>
+        <div class="-truistproduct-feature">2% cash back on dining and gas</div>
+        <div class="-truistproduct-feature">0% annual fee</div>
+        <div class="-truistproduct-feature">APR: 14.99% - 24.99%</div>
+        <div class="-truistproduct-feature">Credit needed: Good - Excellent</div>
+        <button class="-truistbtn-primary" style="margin-top:16px;width:100%;" onclick="openModal('cc-apply-modal')">Apply Now</button>
+    </div>
+    <div class="-truistproduct-catalog-card">
+        <h3>Enjoy Travel</h3>
+        <div class="-truistproduct-feature">3x points on travel purchases</div>
+        <div class="-truistproduct-feature">$95 annual fee</div>
+        <div class="-truistproduct-feature">APR: 15.99% - 24.99%</div>
+        <div class="-truistproduct-feature">Credit needed: Good - Excellent</div>
+        <button class="-truistbtn-primary" style="margin-top:16px;width:100%;" onclick="openModal('cc-apply-modal')">Apply Now</button>
+    </div>
+    <div class="-truistproduct-catalog-card">
+        <h3>Enjoy Beyond</h3>
+        <div class="-truistproduct-feature">1% cash back on all purchases</div>
+        <div class="-truistproduct-feature">0% annual fee</div>
+        <div class="-truistproduct-feature">APR: 9.99% - 18.99%</div>
+        <div class="-truistproduct-feature">Credit needed: Good - Excellent</div>
+        <button class="-truistbtn-primary" style="margin-top:16px;width:100%;" onclick="openModal('cc-apply-modal')">Apply Now</button>
+    </div>
+    <div class="-truistproduct-catalog-card">
+        <h3>Secured Card</h3>
+        <div class="-truistproduct-feature">1% cash back on all purchases</div>
+        <div class="-truistproduct-feature">0% annual fee</div>
+        <div class="-truistproduct-feature">APR: 24.99%</div>
+        <div class="-truistproduct-feature">Credit needed: No credit needed</div>
+        <button class="-truistbtn-primary" style="margin-top:16px;width:100%;" onclick="openModal('cc-apply-modal')">Apply Now</button>
+    </div>
+</div>
+
+<!-- Credit Card Apply Modal -->
+<div id="cc-apply-modal" class="-truistconnect-modal" style="display:none;">
+    <div class="-truistconnect-modal-content">
+        <span class="-truistclose" onclick="closeModalById('cc-apply-modal')">&times;</span>
+        <h2>Apply for Credit Card</h2>
+        <div class="-truistform-group">
+            <label for="cc-type">Card Type</label>
+            <select id="cc-type">
+                <option value="Enjoy Cash">Enjoy Cash</option>
+                <option value="Enjoy Travel">Enjoy Travel</option>
+                <option value="Enjoy Beyond">Enjoy Beyond</option>
+                <option value="Secured">Secured Card</option>
+            </select>
+        </div>
+        <div class="-truistform-group">
+            <label for="cc-limit">Requested Credit Limit ($)</label>
+            <input type="number" id="cc-limit" placeholder="5000" min="500" step="100">
+        </div>
+        <div class="-truistform-actions">
+            <button class="-truistbtn-primary" onclick="submitCCApplication()">Submit Application</button>
+            <button class="-truistbtn-secondary" onclick="closeModalById('cc-apply-modal')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    var result = await apiCall('/api/services/my-services', 'GET');
+    var grid = document.getElementById('enrolled-cards-grid');
+
+    if (result.ok) {
+        var cards = result.data.credit_cards || [];
+        if (cards.length === 0) {
+            grid.innerHTML = '<p style="color:#9ca3af;padding:24px;">No credit cards enrolled yet. Apply for one below!</p>';
+        } else {
+            grid.innerHTML = cards.map(function(card) {
+                var utilPct = card.credit_limit > 0 ? (card.balance / card.credit_limit * 100) : 0;
+                var utilClass = utilPct < 30 ? '-truistutilization-low' : utilPct < 70 ? '-truistutilization-medium' : '-truistutilization-high';
+                return '<div class="-truistcredit-card-item">' +
+                    '<div class="-truistcredit-card-type">' + card.type + '</div>' +
+                    '<div class="-truistcredit-card-number">' + card.card_number + '</div>' +
+                    '<div class="-truistcredit-card-details">' +
+                        '<div><div class="-truistcredit-card-detail-label">Balance</div><div class="-truistcredit-card-detail-value">$' + card.balance.toLocaleString(undefined, {minimumFractionDigits:2}) + '</div></div>' +
+                        '<div><div class="-truistcredit-card-detail-label">Credit Limit</div><div class="-truistcredit-card-detail-value">$' + card.credit_limit.toLocaleString(undefined, {minimumFractionDigits:2}) + '</div></div>' +
+                        '<div><div class="-truistcredit-card-detail-label">Available Credit</div><div class="-truistcredit-card-detail-value">$' + (card.credit_limit - card.balance).toLocaleString(undefined, {minimumFractionDigits:2}) + '</div></div>' +
+                        '<div><div class="-truistcredit-card-detail-label">APR</div><div class="-truistcredit-card-detail-value">' + card.apr + '%</div></div>' +
+                    '</div>' +
+                    '<div class="-truistutilization-bar"><div class="-truistutilization-fill ' + utilClass + '" style="width:' + Math.min(utilPct, 100) + '%"></div></div>' +
+                '</div>';
+            }).join('');
+        }
+    }
+});
+
+async function submitCCApplication() {
+    var type = document.getElementById('cc-type').value;
+    var limit = parseFloat(document.getElementById('cc-limit').value);
+
+    if (!limit || limit <= 0) {
+        alert('Please enter a valid credit limit');
+        return;
+    }
+
+    var result = await apiCall('/api/enroll/credit-card', 'POST', {
+        type: type,
+        credit_limit_requested: limit
+    });
+
+    if (result.ok) {
+        alert('Application submitted! Application ID: ' + result.data.application_id);
+        closeModalById('cc-apply-modal');
+    } else {
+        alert('Application failed: ' + (result.data.detail || 'Unknown error'));
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="53.739" height="52.003" viewBox="0 0 53.739 52.003">
+  <g id="Group_14584" data-name="Group 14584" transform="translate(-1636.381 -592.1)">
+    <g id="Group_14582" data-name="Group 14582" transform="translate(1637.381 593.102)">
+      <path id="Union_87" data-name="Union 87" d="M462.108,114.211c-4.858,7.829-17.88,13.785-18.569,14.1a1.545,1.545,0,0,1-1.267,0c-.863-.389-21.106-9.649-21.106-21.739V86.255a1.561,1.561,0,0,1,1.1-1.493l20.187-6.25a1.538,1.538,0,0,1,.913,0l20.186,6.25a1.562,1.562,0,0,1,1.1,1.493v2.827" transform="translate(-421.166 -78.442)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Union_3" data-name="Union 3" d="M5.116,18.649v-1.8H2.842A2.932,2.932,0,0,1,0,13.837a.585.585,0,0,1,.568-.6.585.585,0,0,1,.568.6,1.759,1.759,0,0,0,1.705,1.805H5.116V10.227H2.842A2.932,2.932,0,0,1,0,7.219v-1.8A2.932,2.932,0,0,1,2.842,2.406H5.116V.6A.569.569,0,1,1,6.252.6v1.8H8.526a2.932,2.932,0,0,1,2.842,3.008.569.569,0,1,1-1.137,0A1.76,1.76,0,0,0,8.526,3.609H6.252V9.024H8.526a2.932,2.932,0,0,1,2.842,3.008v1.8a2.932,2.932,0,0,1-2.842,3.008H6.252v1.8a.569.569,0,1,1-1.137,0Zm3.41-3.008a1.76,1.76,0,0,0,1.706-1.805v-1.8a1.759,1.759,0,0,0-1.706-1.8H6.252v5.414ZM1.137,5.414v1.8a1.759,1.759,0,0,0,1.705,1.8H5.116V3.609H2.842A1.759,1.759,0,0,0,1.137,5.414Z" transform="translate(16.055 15.374)" fill="#2e1a47" stroke="#2e1a47" stroke-miterlimit="10" stroke-width="1"/>
+    </g>
+    <g id="Group_14583" data-name="Group 14583" transform="translate(1675.121 607.602)">
+      <rect id="Rectangle_787" data-name="Rectangle 787" width="14" height="14" rx="3" transform="translate(0 7)" fill="rgba(0,0,0,0)" stroke="#2e1a47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Rectangle_788" data-name="Rectangle 788" d="M4,0H6a4,4,0,0,1,4,4V7a0,0,0,0,1,0,0H0A0,0,0,0,1,0,7V4A4,4,0,0,1,4,0Z" transform="translate(2)" fill="rgba(0,0,0,0)" stroke="#2e1a47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <line id="Line_2280" data-name="Line 2280" y2="2.418" transform="translate(7 12.918)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

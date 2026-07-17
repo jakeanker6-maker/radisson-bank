@@ -1,0 +1,98 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistinfo-hero">
+    <h1>Send Money Instantly with Zelle</h1>
+    <p>Send and receive money directly between bank accounts in the US — no fees, no waiting.</p>
+    <button class="-truistconnect-btn" onclick="openModal('zelle-connect-modal')">Connect Zelle Account</button>
+</div>
+
+<div class="-truistinfo-steps">
+    <div class="-truistinfo-step">
+        <div class="-truistinfo-step-number">1</div>
+        <h4>Enter Recipient</h4>
+        <p>Add the email or phone number of the person you want to send money to.</p>
+    </div>
+    <div class="-truistinfo-step">
+        <div class="-truistinfo-step-number">2</div>
+        <h4>Enter Amount</h4>
+        <p>Choose how much to send. Zelle supports transfers up to $5,000 per day.</p>
+    </div>
+    <div class="-truistinfo-step">
+        <div class="-truistinfo-step-number">3</div>
+        <h4>Send</h4>
+        <p>Confirm and send. Money typically arrives within minutes.</p>
+    </div>
+</div>
+
+<div class="-truistinfo-features">
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>No Fees</h3>
+        <p>Radisson Bank charges zero fees for sending or receiving money with Zelle.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Instant Delivery</h3>
+        <p>Money is sent directly between banks and typically arrives within minutes.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Safe & Secure</h3>
+        <p>Zelle is backed by major US banks with industry-leading security.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Works for Anyone</h3>
+        <p>Send to anyone with a US bank account — they don't need to be a Radisson customer.</p>
+    </div>
+</div>
+
+<div class="-truistfaq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">What are the transfer limits?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Daily limit: $5,000. Weekly limit: $10,000. Monthly limit: $20,000. Limits may vary based on account history and standing.</div>
+    </div>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">How long does delivery take?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Most transfers arrive within minutes. In rare cases, it may take up to 1-3 business days depending on the recipient's bank.</div>
+    </div>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">Can I cancel a transfer?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">You can cancel a pending transfer. Once the recipient has enrolled with Zelle, the transfer cannot be cancelled. Always verify recipient details before sending.</div>
+    </div>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">Is Zelle safe and secure?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Yes. Zelle uses industry-leading encryption and fraud monitoring. Your account information is never shared with the recipient.</div>
+    </div>
+</div>
+
+<!-- Zelle Connect Modal -->
+<div id="zelle-connect-modal" class="-truistconnect-modal" style="display:none;">
+    <div class="-truistconnect-modal-content">
+        <span class="-truistclose" onclick="closeModalById('zelle-connect-modal')">&times;</span>
+        <h2>Connect Your Zelle Account</h2>
+        <div class="-truistform-group">
+            <label for="zelle-contact">Phone Number or Email</label>
+            <input type="text" id="zelle-contact" placeholder="phone or email">
+        </div>
+        <div class="-truistcheckbox-group">
+            <input type="checkbox" id="zelle-agree">
+            <label for="zelle-agree">I agree to the Zelle terms and conditions and authorize Radisson Bank to link my account.</label>
+        </div>
+        <div class="-truistform-actions">
+            <button class="-truistbtn-primary" onclick="connectZelle()">Connect Account</button>
+            <button class="-truistbtn-secondary" onclick="closeModalById('zelle-connect-modal')">Cancel</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

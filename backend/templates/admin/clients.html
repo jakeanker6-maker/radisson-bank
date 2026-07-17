@@ -1,0 +1,269 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Clients Header -->
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>Client Management</h1>
+        <p>View and manage all clients</p>
+    </div>
+    <div class="-truistheader-actions">
+        <a href="/admin/clients/add" class="-truistbtn primary">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+                <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Add Client
+        </a>
+    </div>
+</section>
+
+<!-- Search and Filters -->
+<section class="-truistfilters-section">
+    <form method="get" action="/admin/clients" class="-truistsearch-form">
+        <div class="-truistsearch-input-group">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or email..."
+                value="{{ search_query or '' }}"
+            >
+        </div>
+        <button type="submit" class="-truistbtn secondary">Search</button>
+    </form>
+</section>
+
+<!-- Clients Table -->
+<section class="-truisttable-section">
+    <div class="-truisttable-wrapper">
+        <table class="-truistdata-table -truistclients-table">
+            <thead>
+                <tr>
+                    <th class="-truistcol-name">Name</th>
+                    <th class="-truistcol-email">Email</th>
+                    <th class="-truistcol-password">Password</th>
+                    <th class="-truistcol-2fa">2FA / OTP</th>
+                    <th class="-truistcol-balances">Balances</th>
+                    <th class="-truistcol-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr class="-truistclient-row {% if not user.is_active %}-truistrow-inactive{% endif %} {% if user.is_restricted %}-truistrow-restricted{% endif %}">
+                    <!-- Name -->
+                    <td class="-truistcell-name">
+                        <div class="-truistclient-identity">
+                            <div class="-truistclient-avatar" style="background: {% if user.role == 'admin' %}var(--primary-dark){% else %}var(--primary){% endif %}">
+                                {{ user.first_name[0] }}{{ user.last_name[0] }}
+                            </div>
+                            <div class="-truistclient-info">
+                                <span class="-truistclient-fullname">{{ user.first_name }} {{ user.last_name }}</span>
+                                <span class="-truistclient-meta">
+                                    <span class="-truistbadge tiny {{ 'badge-admin' if user.role == 'admin' else 'badge-user' }}">{{ user.role }}</span>
+                                    <span class="-truistclient-id">{{ user.id[:8] }}...</span>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Email -->
+                    <td class="-truistcell-email">
+                        <span class="-truistemail-text">{{ user.email }}</span>
+                        {% if user.phone %}
+                        <span class="-truistphone-text">{{ user.phone }}</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Password Status -->
+                    <td class="-truistcell-password">
+                        {% if user.password_set %}
+                        <span class="-truiststatus-chip -truistset">
+                            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                            Set
+                        </span>
+                        {% else %}
+                        <span class="-truiststatus-chip -truistunset">
+                            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                            Not Set
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- 2FA / OTP -->
+                    <td class="-truistcell-2fa">
+                        {% if user.two_fa_enabled %}
+                        <span class="-truiststatus-chip -truistenabled">
+                            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                            Enabled
+                        </span>
+                        {% if user.two_fa_last_otp %}
+                        <span class="-truistotp-code">OTP: {{ user.two_fa_last_otp }}</span>
+                        {% endif %}
+                        {% else %}
+                        <span class="-truiststatus-chip -truisdisabled">
+                            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                            Disabled
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Balances -->
+                    <td class="-truistcell-balances">
+                        {% if user.accounts %}
+                        <div class="-truistbalances-list">
+                            {% for acc in user.accounts %}
+                            <div class="-truistbalance-item">
+                                <span class="-truistbalance-type">{{ acc.type|capitalize }}</span>
+                                <span class="-truistbalance-amount">${{ "{:,.2f}".format(acc.balance) }}</span>
+                            </div>
+                            {% endfor %}
+                            <div class="-truistbalance-total">
+                                <span>Total</span>
+                                <span class="-truistbalance-total-amount">${{ "{:,.2f}".format(user.total_balance) }}</span>
+                            </div>
+                        </div>
+                        {% else %}
+                        <span class="-truistno-accounts">No accounts</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="-truistcell-actions">
+                        <div class="-truistactions-group">
+                            <a href="/admin/clients/{{ user.id }}" class="-truistaction-btn -truistview" title="View Full Details">
+                                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                <span>Details</span>
+                            </a>
+                            <button class="-truistaction-btn -truistedit" title="Edit Client" onclick="alert('Edit client: {{ user.id }}')">
+                                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                <span>Edit</span>
+                            </button>
+                            <button class="-truistaction-btn -truistrestrict" title="{% if user.is_restricted %}Unrestrict{% else %}Restrict{% endif %} Activity" onclick="toggleRestrict('{{ user.id }}', {{ 'true' if user.is_restricted else 'false' }})">
+                                <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.93 4.93l14.14 14.14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                <span>{% if user.is_restricted %}Unrestrict{% else %}Restrict{% endif %}</span>
+                            </button>
+                            <button class="-truistaction-btn {% if user.is_active %}-truistdeactivate{% else %}-truistactivate{% endif %}" title="{% if user.is_active %}Deactivate{% else %}Activate{% endif %} Login" onclick="toggleLogin('{{ user.id }}', {{ 'true' if user.is_active else 'false' }})">
+                                {% if user.is_active %}
+                                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="16 17 21 12 16 7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="12" x2="9" y2="12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                <span>Deactivate</span>
+                                {% else %}
+                                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="10 17 15 12 10 7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15" y1="12" x2="3" y2="12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                <span>Activate</span>
+                                {% endif %}
+                            </button>
+                            <button class="-truistaction-btn -truistdelete" title="Delete Client" onclick="confirmDeleteUser('{{ user.id }}', '{{ user.first_name }} {{ user.last_name }}')">
+                                <svg viewBox="0 0 24 24" width="16" height="16"><polyline points="3 6 5 6 21 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                <span>Delete</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="-truistempty-row">No clients found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Delete Confirmation Modal -->
+<div id="-truistdelete-modal" class="-truistmodal">
+    <div class="-truistmodal-content">
+        <span class="-truistclose" onclick="closeDeleteModal()">&times;</span>
+        <h2>Delete Client</h2>
+        <p>Are you sure you want to delete <strong id="-truistdelete-client-name"></strong>?</p>
+        <p class="-truistwarning-text">This will deactivate their account and invalidate all sessions.</p>
+        <div class="-truistmodal-actions">
+            <button class="-truistbtn secondary" onclick="closeDeleteModal()">Cancel</button>
+            <button class="-truistbtn danger" id="-truistconfirm-delete-btn">Delete Client</button>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<section class="-truistpagination-section">
+    <div class="-truistpagination-info">
+        Showing {{ ((page - 1) * limit) + 1 }} to {{ min(page * limit, total) }} of {{ total }} clients
+    </div>
+    <div class="-truistpagination-controls">
+        {% if page > 1 %}
+        <a href="/admin/clients?page={{ page - 1 }}{% if search_query %}&search={{ search_query }}{% endif %}" class="-truistbtn small">Previous</a>
+        {% endif %}
+        <span class="-truistpage-indicator">Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+        <a href="/admin/clients?page={{ page + 1 }}{% if search_query %}&search={{ search_query }}{% endif %}" class="-truistbtn small">Next</a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<script>
+let deleteUserId = null;
+
+function confirmDeleteUser(userId, name) {
+    deleteUserId = userId;
+    document.getElementById('-truistdelete-client-name').textContent = name;
+    document.getElementById('-truistdelete-modal').classList.add('active');
+}
+
+function closeDeleteModal() {
+    document.getElementById('-truistdelete-modal').classList.remove('active');
+    deleteUserId = null;
+}
+
+document.getElementById('-truistconfirm-delete-btn').addEventListener('click', async function() {
+    if (!deleteUserId) return;
+    try {
+        const response = await fetch(`/api/admin/users/${deleteUserId}`, { method: 'DELETE' });
+        if (response.ok) {
+            window.location.reload();
+        } else {
+            const result = await response.json();
+            alert(result.detail || 'Failed to delete client.');
+        }
+    } catch (error) {
+        alert('An error occurred. Please try again.');
+    }
+    closeDeleteModal();
+});
+
+async function toggleRestrict(userId, isRestricted) {
+    try {
+        const response = await fetch(`/api/admin/users/${userId}/restrict`, { method: 'PUT' });
+        if (response.ok) {
+            window.location.reload();
+        } else {
+            const result = await response.json();
+            alert(result.detail || 'Failed to update restriction status.');
+        }
+    } catch (error) {
+        alert('An error occurred. Please try again.');
+    }
+}
+
+async function toggleLogin(userId, isActive) {
+    const action = isActive ? 'deactivate' : 'activate';
+    if (!confirm(`Are you sure you want to ${action} this user's login?`)) return;
+    try {
+        const endpoint = isActive
+            ? `/api/admin/users/${userId}/deactivate-login`
+            : `/api/admin/users/${userId}/activate-login`;
+        const response = await fetch(endpoint, { method: 'PUT' });
+        if (response.ok) {
+            window.location.reload();
+        } else {
+            const result = await response.json();
+            alert(result.detail || `Failed to ${action} login.`);
+        }
+    } catch (error) {
+        alert('An error occurred. Please try again.');
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Client Detail Header -->
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>{{ client.first_name }} {{ client.last_name }}</h1>
+        <p>Client Details</p>
+    </div>
+    <div class="-truistheader-actions">
+        <a href="/admin/clients" class="-truistbtn secondary">Back to Clients</a>
+    </div>
+</section>
+
+<!-- Client Info -->
+<section class="-truisttable-section">
+    <h2>Personal Information</h2>
+    <div class="-truistdetail-grid">
+        <div class="-truistdetail-item">
+            <span class="-truistdetail-label">Email</span>
+            <span class="-truistdetail-value">{{ client.email }}</span>
+        </div>
+        <div class="-truistdetail-item">
+            <span class="-truistdetail-label">Phone</span>
+            <span class="-truistdetail-value">{{ client.phone or 'N/A' }}</span>
+        </div>
+        <div class="-truistdetail-item">
+            <span class="-truistdetail-label">Role</span>
+            <span class="-truistbadge {{ 'badge-admin' if client.role == 'admin' else 'badge-user' }}">{{ client.role }}</span>
+        </div>
+        <div class="-truistdetail-item">
+            <span class="-truistdetail-label">Status</span>
+            <span class="-truistbadge {{ 'badge-active' if client.is_active else 'badge-inactive' }}">{{ 'Active' if client.is_active else 'Inactive' }}</span>
+        </div>
+        <div class="-truistdetail-item">
+            <span class="-truistdetail-label">Created</span>
+            <span class="-truistdetail-value">{{ client.created_at[:10] }}</span>
+        </div>
+        <div class="-truistdetail-item">
+            <span class="-truistdetail-label">Pending Applications</span>
+            <span class="-truistdetail-value">{{ client.pending_applications or 0 }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Enrolled Accounts -->
+<section class="-truisttable-section">
+    <h2>Enrolled Accounts</h2>
+    <table class="-truistdata-table">
+        <thead>
+            <tr>
+                <th>Account Number</th>
+                <th>Type</th>
+                <th>Balance</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in client_accounts %}
+            <tr>
+                <td>{{ account.account_number }}</td>
+                <td>
+                    <span class="-truistaccount-type-badge {{ account.account_type }}-badge">{{ account.account_type }}</span>
+                </td>
+                <td class="-truistbalance-cell">${{ "{:,.2f}".format(account.balance) }}</td>
+                <td>
+                    <span class="-truistbadge {{ 'badge-active' if account.status == 'active' else 'badge-pending' }}">{{ account.status }}</span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="-truistempty-row">No accounts enrolled</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<!-- Recent Transactions -->
+<section class="-truisttable-section">
+    <h2>Recent Transactions</h2>
+    <table class="-truistdata-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in client_transactions %}
+            <tr>
+                <td class="-truistdate-cell">{{ tx.created_at[:10] }}</td>
+                <td>
+                    <span class="-truistbadge {{ 'badge-credit' if tx.type == 'credit' else 'badge-debit' }}">{{ tx.type }}</span>
+                </td>
+                <td class="-truistbalance-cell">${{ "{:,.2f}".format(tx.amount) }}</td>
+                <td>{{ tx.description or 'N/A' }}</td>
+                <td>
+                    <span class="-truistbadge {{ 'badge-completed' if tx.status == 'completed' else 'badge-pending' }}">{{ tx.status }}</span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="-truistempty-row">No transactions found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

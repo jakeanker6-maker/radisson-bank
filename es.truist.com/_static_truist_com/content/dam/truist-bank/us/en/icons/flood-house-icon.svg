@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48.5" height="52" viewBox="0 0 48.5 52">
+  <g id="Group_16770" data-name="Group 16770" transform="translate(-1154.049 -1484.233)">
+    <g id="Group_16769" data-name="Group 16769" transform="translate(1155.049 1485.233)">
+      <g id="Group_16768" data-name="Group 16768">
+        <g id="Group_16767" data-name="Group 16767">
+          <path id="Path_12064" data-name="Path 12064" d="M1158.582,1527.695v-14.731" transform="translate(-1155.185 -1486.3)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+          <path id="Path_12065" data-name="Path 12065" d="M1193.789,1500.722V1488.4h-7.414v4.908l-8.076-8.076-23.25,23.25,3.417,3.415,19.834-19.834,19.835,19.834,3.415-3.415Z" transform="translate(-1155.049 -1485.233)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+      </g>
+      <g id="Line_2660" data-name="Line 2660" transform="translate(0 39.472)">
+        <path id="Path_12074" data-name="Path 12074" d="M1201.549,1530.13c-3.873,0-3.873-3.846-7.746-3.846s-3.874,3.846-7.748,3.846-3.875-3.846-7.75-3.846-3.874,3.846-7.748,3.846-3.877-3.846-7.754-3.846-3.877,3.846-7.754,3.846" transform="translate(-1155.049 -1526.284)" fill="none" stroke="#241a42" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+      <line id="Line_2661" data-name="Line 2661" y1="11.323" transform="translate(43.104 30.072)" fill="none" stroke="#241a42" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+    </g>
+    <g id="Group_16769-2" data-name="Group 16769" transform="translate(1155.049 1531.387)">
+      <g id="Line_2660-2" data-name="Line 2660">
+        <path id="Path_12075" data-name="Path 12075" d="M1201.549,1537.079c-3.873,0-3.873-3.846-7.746-3.846s-3.874,3.846-7.748,3.846-3.875-3.846-7.75-3.846-3.874,3.846-7.748,3.846-3.877-3.846-7.754-3.846-3.877,3.846-7.754,3.846" transform="translate(-1155.049 -1533.233)" fill="none" stroke="#241a42" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

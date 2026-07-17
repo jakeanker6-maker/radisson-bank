@@ -1,0 +1,84 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Add Client Header -->
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>Add New Client</h1>
+        <p>Create a new client account</p>
+    </div>
+    <div class="-truistheader-actions">
+        <a href="/admin/clients" class="-truistbtn secondary">Back to Clients</a>
+    </div>
+</section>
+
+<!-- Add Client Form -->
+<section class="-truisttable-section">
+    <form id="-truistadd-client-form" class="-truistform-section">
+        <div class="-truistform-group">
+            <label for="first_name">First Name</label>
+            <input type="text" id="-truistfirst_name" name="first_name" required placeholder="Enter first name">
+        </div>
+        <div class="-truistform-group">
+            <label for="last_name">Last Name</label>
+            <input type="text" id="-truistlast_name" name="last_name" required placeholder="Enter last name">
+        </div>
+        <div class="-truistform-group">
+            <label for="email">Email</label>
+            <input type="email" id="-truistemail" name="email" required placeholder="Enter email address">
+        </div>
+        <div class="-truistform-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="-truistphone" name="phone" placeholder="Enter phone number">
+        </div>
+        <div class="-truistform-group">
+            <label for="password">Password</label>
+            <input type="password" id="-truistpassword" name="password" required placeholder="Enter password">
+        </div>
+        <div class="-truistform-group">
+            <label for="role">Role</label>
+            <select id="-truistrole" name="role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div id="-truistform-message" class="-truistform-message" style="display: none;"></div>
+        <div class="-truistform-actions">
+            <a href="/admin/clients" class="-truistbtn secondary">Cancel</a>
+            <button type="submit" class="-truistbtn primary">Create Client</button>
+        </div>
+    </form>
+</section>
+
+<script>
+document.getElementById('-truistadd-client-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    const messageEl = document.getElementById('-truistform-message');
+
+    try {
+        const response = await fetch('/api/admin/users', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (response.ok) {
+            messageEl.style.display = 'block';
+            messageEl.className = '-truistform-message success';
+            messageEl.textContent = 'Client created successfully. Redirecting...';
+            setTimeout(() => { window.location.href = '/admin/clients'; }, 1500);
+        } else {
+            messageEl.style.display = 'block';
+            messageEl.className = '-truistform-message error';
+            messageEl.textContent = result.detail || 'Failed to create client.';
+        }
+    } catch (error) {
+        messageEl.style.display = 'block';
+        messageEl.className = '-truistform-message error';
+        messageEl.textContent = 'An error occurred. Please try again.';
+    }
+});
+</script>
+{% endblock %}

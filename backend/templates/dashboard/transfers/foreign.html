@@ -1,0 +1,140 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Foreign Transfer</h1>
+    <p class="-truistview-description">Send international wire transfers to banks worldwide. Fee: $35 per transfer.</p>
+</div>
+
+<div class="-truistform-card">
+    <h2>New International Wire Transfer</h2>
+
+    <div class="-truistform-group">
+        <label for="foreign-from-account">From Account</label>
+        <select id="foreign-from-account">
+            <option value="">Select account...</option>
+            {% for account in accounts %}
+            <option value="{{ account.id }}">{{ account.type }} ({{ account.accountNumber }}) - ${{ "{:,.2f}".format(account.balance) }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="-truistform-group">
+        <label for="foreign-recipient-name">Recipient Full Name</label>
+        <input type="text" id="foreign-recipient-name" placeholder="Legal name of recipient">
+    </div>
+
+    <div class="-truistform-row">
+        <div class="-truistform-group">
+            <label for="foreign-bank-name">Recipient Bank Name</label>
+            <input type="text" id="foreign-bank-name" placeholder="Bank name">
+        </div>
+        <div class="-truistform-group">
+            <label for="foreign-swift-code">SWIFT / BIC Code</label>
+            <input type="text" id="foreign-swift-code" placeholder="8 or 11 characters" maxlength="11">
+        </div>
+    </div>
+
+    <div class="-truistform-group">
+        <label for="foreign-iban">IBAN (International Bank Account Number)</label>
+        <input type="text" id="foreign-iban" placeholder="Up to 34 characters" maxlength="34">
+    </div>
+
+    <h3 style="margin-top:24px;margin-bottom:16px;font-size:15px;font-weight:600;">Recipient Address</h3>
+
+    <div class="-truistform-group">
+        <label for="foreign-street">Street Address</label>
+        <input type="text" id="foreign-street" placeholder="Street address">
+    </div>
+
+    <div class="-truistform-row">
+        <div class="-truistform-group">
+            <label for="foreign-city">City</label>
+            <input type="text" id="foreign-city" placeholder="City">
+        </div>
+        <div class="-truistform-group">
+            <label for="foreign-country">Country</label>
+            <input type="text" id="foreign-country" placeholder="Country">
+        </div>
+    </div>
+
+    <div class="-truistform-group">
+        <label for="foreign-postal-code">Postal Code</label>
+        <input type="text" id="foreign-postal-code" placeholder="Postal code">
+    </div>
+
+    <div class="-truistform-row">
+        <div class="-truistform-group">
+            <label for="foreign-amount">Amount</label>
+            <input type="number" id="foreign-amount" placeholder="$0.00" min="0.01" step="0.01">
+        </div>
+        <div class="-truistform-group">
+            <label for="foreign-currency">Currency</label>
+            <select id="foreign-currency">
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+                <option value="MXN">MXN - Mexican Peso</option>
+                <option value="JPY">JPY - Japanese Yen</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="-truistform-group">
+        <label for="foreign-purpose">Purpose of Transfer</label>
+        <select id="foreign-purpose">
+            <option value="">Select purpose...</option>
+            <option value="family_support">Family Support</option>
+            <option value="education">Education</option>
+            <option value="business">Business</option>
+            <option value="investment">Investment</option>
+            <option value="property">Property Purchase</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+
+    <div class="-truistform-group">
+        <label for="foreign-description">Reference / Message (Optional)</label>
+        <textarea id="foreign-description" rows="2" placeholder="Optional reference for recipient"></textarea>
+    </div>
+
+    <div class="-truistform-actions">
+        <button class="-truistbtn-primary" onclick="submitForeignTransfer()">Submit Wire Transfer</button>
+        <button class="-truistbtn-secondary" onclick="history.back()">Cancel</button>
+    </div>
+</div>
+
+<div class="-truisthistory-section">
+    <h3>Recent Foreign Transfers</h3>
+    <table class="-truisthistory-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Recipient</th>
+                <th>Bank</th>
+                <th>Amount</th>
+                <th>Fee</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="foreign-transfer-history">
+            <tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:24px;">Loading...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    var result = await apiCall('/api/transfers/foreign/history', 'GET');
+    var tbody = document.getElementById('foreign-transfer-history');
+    if (result.ok && result.data.transfers.length > 0) {
+        tbody.innerHTML = result.data.transfers.map(function(t) {
+            return '<tr><td>' + new Date(t.created_at).toLocaleDateString() + '</td><td>' + t.recipient_name + '</td><td>' + t.recipient_bank_name + '</td><td>$' + t.amount.toFixed(2) + '</td><td>$' + t.fee.toFixed(2) + '</td><td><span class="-truiststatus-badge -truiststatus-' + t.status + '">' + t.status + '</span></td></tr>';
+        }).join('');
+    } else {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:24px;">No transfers yet</td></tr>';
+    }
+});
+</script>
+{% endblock %}

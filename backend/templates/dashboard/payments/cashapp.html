@@ -1,0 +1,98 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistinfo-hero">
+    <h1>Link Your CashApp to Radisson Bank</h1>
+    <p>Send, receive, invest, and get paid early — all connected to your Radisson account.</p>
+    <button class="-truistconnect-btn" onclick="openModal('cashapp-connect-modal')">Connect CashApp</button>
+</div>
+
+<div class="-truistinfo-features">
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M17 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11V9a4 4 0 0 1 4-4h14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 23l-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Send & Receive</h3>
+        <p>Send money to friends and family instantly using your $cashtag.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Invest in Stocks</h3>
+        <p>Buy and sell stocks with as little as $1. Grow your portfolio from your phone.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Get Paid Early</h3>
+        <p>Receive your direct deposit up to 2 days early with Cash App.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Bitcoin</h3>
+        <p>Buy, sell, and hold Bitcoin directly in your Cash App balance.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Cash Card</h3>
+        <p>Get a free Visa debit card with instant discounts at select merchants.</p>
+    </div>
+    <div class="-truistinfo-feature-card">
+        <div class="-truistinfo-feature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Secure Linking</h3>
+        <p>Your Radisson account details are encrypted and never shared with Cash App.</p>
+    </div>
+</div>
+
+<div class="-truistfaq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">How does linking work?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Enter your Cash App $cashtag and the email or phone associated with your Cash App account. Radisson will verify the link and enable transfers between your accounts.</div>
+    </div>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">Are there fees?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Radisson Bank does not charge fees for linking Cash App. Standard Cash App fees may apply for instant transfers or Bitcoin transactions.</div>
+    </div>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">What can I do with CashApp?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Send and receive money, invest in stocks, buy Bitcoin, get a Cash Card with instant discounts, and receive direct deposits up to 2 days early.</div>
+    </div>
+    <div class="-truistfaq-item">
+        <button class="-truistfaq-question" onclick="toggleFaq(this)">How do I unlink my account?<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="-truistfaq-answer">Go to Settings > Connected Services in the Radisson dashboard and click "Disconnect" next to Cash App. You can also unlink from within Cash App settings.</div>
+    </div>
+</div>
+
+<!-- CashApp Connect Modal -->
+<div id="cashapp-connect-modal" class="-truistconnect-modal" style="display:none;">
+    <div class="-truistconnect-modal-content">
+        <span class="-truistclose" onclick="closeModalById('cashapp-connect-modal')">&times;</span>
+        <h2>Connect Your CashApp</h2>
+        <div class="-truistform-group">
+            <label for="cashapp-cashtag">Cash App $cashtag</label>
+            <input type="text" id="cashapp-cashtag" placeholder="$yourcashtag">
+        </div>
+        <div class="-truistform-group">
+            <label for="cashapp-contact">Email or Phone (associated with Cash App)</label>
+            <input type="text" id="cashapp-contact" placeholder="email or phone">
+        </div>
+        <div class="-truistcheckbox-group">
+            <input type="checkbox" id="cashapp-agree">
+            <label for="cashapp-agree">I agree to the Cash App terms and authorize Radisson Bank to link my account.</label>
+        </div>
+        <div class="-truistform-actions">
+            <button class="-truistbtn-primary" onclick="connectCashApp()">Connect Account</button>
+            <button class="-truistbtn-secondary" onclick="closeModalById('cashapp-connect-modal')">Cancel</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

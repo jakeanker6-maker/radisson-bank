@@ -1,0 +1,32 @@
+
+<svg class="big-picture-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+<g id="Group_14564" transform="translate(-1188.5 -65)">
+	<g id="Group_14563" transform="translate(1189.5 66)">
+		<path id="Rectangle_782" class="st0" d="M16.2,8.9H48c1.1,0,2,0.9,2,2v41.7c0,1.1-0.9,2-2,2H16.2c-1.1,0-2-0.9-2-2V10.9
+			C14.2,9.8,15.1,8.9,16.2,8.9z"/>
+		<g id="Group_14565" transform="translate(6.452 5.925)">
+			<g id="Group_14562" transform="translate(4.34 0.639)">
+				<path id="Path_10378" class="st1" d="M14.2,18.6l6.7-5.8l2.5,3l7.6-6.3"/>
+				<path id="Path_10379" class="st1" d="M27.5,8.9l3.7,0.6v3.9"/>
+			</g>
+			<path id="Path_10380" class="st1" d="M14.2,8.9v14h23.1"/>
+		</g>
+		<g id="Group_14561" transform="translate(6.452 24.783)">
+			<line id="Line_2273" class="st0" x1="14.2" y1="10.6" x2="17.1" y2="10.6"/>
+			<line id="Line_2274" class="st0" x1="32.8" y1="17.3" x2="37" y2="17.3"/>
+			<line id="Line_2275" class="st0" x1="27.7" y1="24.1" x2="37" y2="24.1"/>
+			<circle id="Ellipse_9" class="st0" cx="19" cy="10.6" r="1.7"/>
+			<circle id="Ellipse_10" class="st0" cx="31.1" cy="17.3" r="1.7"/>
+			<circle id="Ellipse_11" class="st0" cx="26" cy="24.1" r="1.7"/>
+			<line id="Line_2276" class="st0" x1="21" y1="10.6" x2="37" y2="10.6"/>
+			<line id="Line_2277" class="st0" x1="14.2" y1="17.3" x2="28.8" y2="17.3"/>
+			<line id="Line_2278" class="st0" x1="14.2" y1="24.1" x2="23.8" y2="24.1"/>
+		</g>
+	</g>
+</g>
+</svg>

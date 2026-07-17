@@ -1,0 +1,81 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Pay Bills</h1>
+    <p class="-truistview-description">Pay your utilities, telecom, insurance, housing, and other recurring bills.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 320px;gap:32px;">
+    <div>
+        {% for category in services.bills %}
+        <div class="-truistbill-category-section">
+            <h2>{{ category.name }}</h2>
+            {% for item in category.submenu %}
+            <div class="-truistbill-item-row">
+                <span class="-truistbill-item-name">{{ item.name }}</span>
+                <button class="-truistbill-pay-btn" onclick="openBillPayModal('{{ category.name }}', '{{ item.name }}')">Pay</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div>
+        <div class="-truistform-card" style="position:sticky;top:100px;">
+            <h2>Recent Payments</h2>
+            <div id="recent-bill-payments" style="font-size:13px;color:#6b7280;">
+                Loading...
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bill Pay Modal -->
+<div id="bill-pay-modal" class="-truistconnect-modal" style="display:none;">
+    <div class="-truistconnect-modal-content">
+        <span class="-truistclose" onclick="closeModalById('bill-pay-modal')">&times;</span>
+        <h2 id="bill-pay-modal-title">Pay Bill</h2>
+        <input type="hidden" id="bill-pay-category">
+        <input type="hidden" id="bill-pay-name">
+
+        <div class="-truistform-group">
+            <label for="bill-from-account">Pay From Account</label>
+            <select id="bill-from-account">
+                <option value="">Select account...</option>
+                {% for account in accounts %}
+                <option value="{{ account.id }}">{{ account.type }} ({{ account.accountNumber }}) - ${{ "{:,.2f}".format(account.balance) }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="-truistform-group">
+            <label for="bill-amount">Amount ($)</label>
+            <input type="number" id="bill-amount" placeholder="0.00" min="0.01" step="0.01">
+        </div>
+
+        <div class="-truistform-actions">
+            <button class="-truistbtn-primary" onclick="submitBillPayment(document.getElementById('bill-pay-category').value, document.getElementById('bill-pay-name').value)">Confirm Payment</button>
+            <button class="-truistbtn-secondary" onclick="closeModalById('bill-pay-modal')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    var result = await apiCall('/api/payments/bill/history', 'GET');
+    var div = document.getElementById('recent-bill-payments');
+
+    if (result.ok && result.data.payments.length > 0) {
+        div.innerHTML = result.data.payments.slice(0, 10).map(function(p) {
+            return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f3f4f6;">' +
+                '<div><div style="font-weight:500;color:#111827;">' + p.biller_name + '</div><div style="font-size:12px;">' + new Date(p.created_at).toLocaleDateString() + '</div></div>' +
+                '<div style="font-weight:500;">$' + p.amount.toFixed(2) + '</div>' +
+            '</div>';
+        }).join('');
+    } else {
+        div.innerHTML = '<p style="padding:16px 0;">No recent payments.</p>';
+    }
+});
+</script>
+{% endblock %}

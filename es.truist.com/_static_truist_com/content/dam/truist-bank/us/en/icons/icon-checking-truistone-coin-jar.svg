@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="66" height="105.176" viewBox="0 0 66 105.176">
+  <g id="Group_19584" data-name="Group 19584" transform="translate(-294 -1213.925)">
+    <g id="Group_19354" data-name="Group 19354" transform="translate(296 1240.103)">
+      <rect id="Rectangle_5743" data-name="Rectangle 5743" width="62.662" height="67.482" rx="7" transform="translate(0 10.845)" fill="#fff"/>
+      <rect id="Rectangle_5744" data-name="Rectangle 5744" width="43.381" height="10.845" transform="translate(9.64 0)" fill="#7c6992"/>
+      <g id="Group_17479" data-name="Group 17479" transform="translate(0 1.088)">
+        <path id="Path_12411" data-name="Path 12411" d="M69.977,92.91H17.907A6.753,6.753,0,0,1,11.2,86.2V30.621a6.753,6.753,0,0,1,6.707-6.707h3.707V13.5H64.77a1.5,1.5,0,0,1,0,3H24.614V26.914H17.907A3.757,3.757,0,0,0,14.2,30.621V86.2a3.757,3.757,0,0,0,3.707,3.707h52.07A3.757,3.757,0,0,0,73.684,86.2V30.621a3.757,3.757,0,0,0-3.707-3.707H64.77a1.5,1.5,0,1,1,0-3h5.207a6.753,6.753,0,0,1,6.707,6.707V86.2a6.753,6.753,0,0,1-6.707,6.707Z" transform="translate(-12.7 -15)" fill="#2e1a47"/>
+        <path id="Line_2719" data-name="Line 2719" d="M31.278,1.5H0A1.5,1.5,0,0,1-1.5,0,1.5,1.5,0,0,1,0-1.5H31.278a1.5,1.5,0,0,1,1.5,1.5A1.5,1.5,0,0,1,31.278,1.5Z" transform="translate(9.759 10.414)" fill="#2e1a47"/>
+        <g id="Group_17479-2" data-name="Group 17479" transform="translate(5.464 45.539)">
+          <rect id="Rectangle_5518" data-name="Rectangle 5518" width="24.272" height="10.297" transform="translate(3.367 20.521)" fill="#b0e0e2"/>
+          <path id="Rectangle_5518_-_Outline" data-name="Rectangle 5518 - Outline" d="M-1.5-1.5H25.772V11.8H-1.5Zm24.272,3H1.5V8.8H22.772Z" transform="translate(3.367 20.521)" fill="#2e1a47"/>
+          <rect id="Rectangle_5519" data-name="Rectangle 5519" width="24.272" height="10.297" transform="translate(0 10.223)" fill="#b0e0e2"/>
+          <path id="Rectangle_5519_-_Outline" data-name="Rectangle 5519 - Outline" d="M-1.5-1.5H25.772V11.8H-1.5Zm24.272,3H1.5V8.8H22.772Z" transform="translate(0 10.223)" fill="#2e1a47"/>
+          <rect id="Rectangle_5520" data-name="Rectangle 5520" width="24.272" height="10.297" transform="translate(3.367 0)" fill="#b0e0e2"/>
+          <path id="Rectangle_5520_-_Outline" data-name="Rectangle 5520 - Outline" d="M-1.5-1.5H25.772V11.8H-1.5Zm24.272,3H1.5V8.8H22.772Z" transform="translate(3.367 0)" fill="#2e1a47"/>
+          <rect id="Rectangle_5521" data-name="Rectangle 5521" width="10.297" height="24.272" transform="matrix(0.707, -0.707, 0.707, 0.707, 27.622, 12.429)" fill="#b0e0e2"/>
+          <path id="Rectangle_5521_-_Outline" data-name="Rectangle 5521 - Outline" d="M-1.5-1.5H11.8V25.772H-1.5Zm10.3,3H1.5V22.772H8.8Z" transform="matrix(0.707, -0.707, 0.707, 0.707, 27.622, 12.429)" fill="#2e1a47"/>
+        </g>
+      </g>
+    </g>
+    <path id="Line_2264" data-name="Line 2264" d="M2.81,5.245a1.5,1.5,0,0,1-1.2-.6L-1.2.9A1.5,1.5,0,0,1-.9-1.2a1.5,1.5,0,0,1,2.1.3L4.009,2.845a1.5,1.5,0,0,1-1.2,2.4Z" transform="translate(317.68 1220.671)" fill="#2e1a47"/>
+    <path id="Path_10358" data-name="Path 10358" d="M34.285,12.873a1.5,1.5,0,0,1-1.5-1.5V4.819a1.5,1.5,0,1,1,3,0v6.555A1.5,1.5,0,0,1,34.285,12.873Z" transform="translate(293.135 1211.17)" fill="#2e1a47"/>
+    <path id="Path_10359" data-name="Path 10359" d="M40.323,14.433a1.5,1.5,0,0,1-1.256-2.318l2.892-4.449A1.5,1.5,0,0,1,44.473,9.3l-2.892,4.449A1.5,1.5,0,0,1,40.323,14.433Z" transform="translate(293.59 1211.482)" fill="#2e1a47"/>
+    <rect id="Rectangle_5765" data-name="Rectangle 5765" width="66" height="105" transform="translate(294 1213.925)" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="calendar" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" style="enable-background:new 0 0 48 48;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-miterlimit:10;}
+</style>
+<line class="st0" x1="9.1" y1="4.7" x2="9.1" y2="0"/>
+<line class="st0" x1="39.1" y1="4.7" x2="39.1" y2="0"/>
+<line class="st0" x1="9.8" y1="24.4" x2="9.8" y2="21.8"/>
+<line class="st0" x1="16.9" y1="24.4" x2="16.9" y2="21.8"/>
+<line class="st0" x1="24" y1="24.4" x2="24" y2="21.8"/>
+<line class="st0" x1="31.1" y1="24.4" x2="31.1" y2="21.8"/>
+<line class="st0" x1="38.2" y1="24.4" x2="38.2" y2="21.8"/>
+<line class="st0" x1="9.8" y1="31.9" x2="9.8" y2="29.3"/>
+<line class="st0" x1="16.9" y1="31.9" x2="16.9" y2="29.3"/>
+<line class="st0" x1="24" y1="31.9" x2="24" y2="29.3"/>
+<line class="st0" x1="31.1" y1="31.9" x2="31.1" y2="29.3"/>
+<line class="st0" x1="38.2" y1="31.9" x2="38.2" y2="29.3"/>
+<line class="st0" x1="9.8" y1="39.4" x2="9.8" y2="36.8"/>
+<line class="st0" x1="16.9" y1="39.4" x2="16.9" y2="36.8"/>
+<line class="st0" x1="24" y1="39.4" x2="24" y2="36.8"/>
+<line class="st0" x1="31.1" y1="39.4" x2="31.1" y2="36.8"/>
+<line class="st0" x1="38.2" y1="39.4" x2="38.2" y2="36.8"/>
+<path class="st0" d="M47,20.1V44c0,1.6-1.4,3-3,3H4c-1.7,0-3-1.3-3-3V7.7c0-1.6,1.4-3,3-3h40c1.7,0,3,1.3,3,3v6.5l0,0H1"/>
+</svg>

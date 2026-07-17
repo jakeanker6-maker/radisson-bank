@@ -1,0 +1,24 @@
+<svg class="execute-plan-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-miterlimit:10;}
+</style>
+<g id="Group_17139" transform="translate(-5175.239 -2547)">
+	<g id="Group_16748" transform="translate(5175.945 2548)">
+		<circle id="Ellipse_489" class="st0" cx="25.3" cy="15.1" r="4.9"/>
+		<circle id="Ellipse_490" class="st0" cx="27.3" cy="48.2" r="4.9"/>
+		<g id="Group_16746" transform="translate(43.747 11.224)">
+			<line id="Line_2330" class="st0" x1="5.2" y1="10.3" x2="14.9" y2="20"/>
+			<line id="Line_2331" class="st0" x1="14.9" y1="10.3" x2="5.2" y2="20"/>
+		</g>
+		<g id="Group_16749" transform="translate(0 17.731)">
+			<line id="Line_2330-2" class="st0" x1="5.2" y1="10.3" x2="14.9" y2="20"/>
+			<line id="Line_2331-2" class="st0" x1="14.9" y1="10.3" x2="5.2" y2="20"/>
+		</g>
+		<g id="Group_16747" transform="translate(23.881 14.653)">
+			<path id="Path_12011" class="st0" d="M35.5,33.6c-12.2-3.6-22.4-12-28.1-23.4"/>
+			<path id="Path_12012" class="st0" d="M5.2,18.4l1.9-7.8l8.7,1.4"/>
+		</g>
+	</g>
+</g>
+</svg>

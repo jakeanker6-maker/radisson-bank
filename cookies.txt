@@ -1,0 +1,13 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+es.truist.com	TRUE	/	FALSE	1999999999	mp_speedbump	true
+cms-prod.truist.com	TRUE	/	FALSE	1999999999	AWSALB	dLkFVOcRCP84ZwUCAJny/yltNlm9vzkuV5EsD1tvxUR0lHO1WgrQn0q6dH1LkN64f5QWdrETX3E0z/JH8qkf5ezPUZvSaUX6RlJph9kOM5SrMDnC3ptOK7hSY+hI
+cms-prod.truist.com	TRUE	/	FALSE	1999999999	AWSALBCORS	dLkFVOcRCP84ZwUCAJny/yltNlm9vzkuV5EsD1tvxUR0lHO1WgrQn0q6dH1LkN64f5QWdrETX3E0z/JH8qkf5ezPUZvSaUX6RlJph9kOM5SrMDnC3ptOK7hSY+hI
+cms-prod.truist.com	TRUE	/	FALSE	1999999999	SameSite	None
+es.truist.com	TRUE	/	FALSE	1999999999	AWSALB	nrPGYOcnhR7tg1At8bPVwQ0zElGJTCKNTD+3ukZltuc8FO9InDUw5T1k1D+iZWMF/dC3Q0Op8lesmkvEii5li0YGGcF3F+RtGLZfF7/F8fMYWJIyXDp+cgl2yTwJ
+es.truist.com	TRUE	/	FALSE	1999999999	AWSALBCORS	nrPGYOcnhR7tg1At8bPVwQ0zElGJTCKNTD+3ukZltuc8FO9InDUw5T1k1D+iZWMF/dC3Q0Op8lesmkvEii5li0YGGcF3F+RtGLZfF7/F8fMYWJIyXDp+cgl2yTwJ
+es.truist.com	TRUE	/	FALSE	1999999999	SameSite	None
+www.truist.com	TRUE	/	FALSE	1999999999	AWSALB	Y3s7nk7nkOO/CEbKdSdYB360SnekdG+etRoLJmr3LTNtzsOa4B6Opl4x6whaf2tANZ1+9CQLNdgvHhpuqOnq8KwS0K6UVc3CmwtmT59Z1Lh2lLl0v0YI24fsw9ad
+www.truist.com	TRUE	/	FALSE	1999999999	AWSALBCORS	Y3s7nk7nkOO/CEbKdSdYB360SnekdG+etRoLJmr3LTNtzsOa4B6Opl4x6whaf2tANZ1+9CQLNdgvHhpuqOnq8KwS0K6UVc3CmwtmT59Z1Lh2lLl0v0YI24fsw9ad
+www.truist.com	TRUE	/	FALSE	1999999999	SameSite	None
+

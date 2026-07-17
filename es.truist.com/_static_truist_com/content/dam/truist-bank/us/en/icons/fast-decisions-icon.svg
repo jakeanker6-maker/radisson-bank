@@ -1,0 +1,28 @@
+<svg class="fast-decisions-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 70 65" style="enable-background:new 0 0 70 65;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:#2E1A47;stroke:#2E1A47;stroke-linejoin:round;}
+</style>
+<g id="Group_16766" transform="translate(-81.905 -94.52)">
+	<g id="Group_16763">
+		<g id="Group_14510">
+			<g id="Group_27">
+				<line id="Line_13" class="st0" x1="103.5" y1="116.2" x2="85" y2="116.2"/>
+				<line id="Line_2243" class="st0" x1="99.5" y1="124.4" x2="91.2" y2="124.4"/>
+				<line id="Line_15" class="st0" x1="103.5" y1="135.1" x2="87.3" y2="135.1"/>
+				<line id="Line_2244" class="st0" x1="87.3" y1="124.4" x2="83" y2="124.4"/>
+			</g>
+		</g>
+	</g>
+	<path id="Union_198" class="st1" d="M108.3,141c-4.8,0-8.6-3.8-8.6-8.6v-15.6c0-4.8,3.8-8.6,8.6-8.6l0,0H142c4.8,0,8.6,3.8,8.6,8.6
+		v15.6c0,4.8-3.8,8.6-8.6,8.6l0,0h-27.6l-6.2,8.7L108.3,141z"/>
+	<path id="Union_199" class="st2" d="M124.5,133.7v-1.8h-2.6c-1.7,0.1-3.1-1.2-3.2-2.9c0-0.3,0.3-0.6,0.6-0.6l0,0l0,0
+		c0.3,0,0.6,0.2,0.6,0.6c0,1,0.9,1.8,1.9,1.8h2.6v-5.3h-2.6c-1.7,0.1-3.1-1.2-3.2-2.9v-1.8c0.1-1.7,1.5-3,3.2-2.9h2.6v-1.8
+		c0-0.3,0.3-0.6,0.7-0.6c0.3,0,0.5,0.3,0.6,0.6v1.8h2.6c1.7-0.1,3.1,1.2,3.2,2.9c0,0.3-0.3,0.6-0.7,0.6c-0.3,0-0.5-0.3-0.6-0.6
+		c0-1-0.9-1.8-1.9-1.8h-2.6v5.3h2.6c1.7-0.1,3.1,1.2,3.2,2.9v1.8c-0.1,1.7-1.5,3-3.2,2.9h-2.6v1.8c0,0.3-0.3,0.6-0.7,0.6
+		C124.8,134.3,124.5,134,124.5,133.7L124.5,133.7z M128.3,130.8c1,0,1.9-0.7,1.9-1.8v-1.8c0-1-0.9-1.8-1.9-1.8h-2.6v5.3L128.3,130.8
+		z M120,120.7v1.8c0,1,0.9,1.8,1.9,1.8h2.6v-5.3h-2.6C121,118.9,120,119.6,120,120.7L120,120.7z"/>
+</g>
+</svg>

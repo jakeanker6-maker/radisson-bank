@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="hospital" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" style="enable-background:new 0 0 48 48;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-miterlimit:10;}
+</style>
+<line class="st0" x1="19.2" y1="4.9" x2="28.8" y2="4.9"/>
+<line class="st0" x1="24" y1="0.1" x2="24" y2="9.7"/>
+<line class="st0" x1="38.4" y1="4.9" x2="38.4" y2="46.9"/>
+<line class="st0" x1="16.8" y1="14.5" x2="16.8" y2="19.3"/>
+<line class="st0" x1="24" y1="14.5" x2="24" y2="19.3"/>
+<line class="st0" x1="31.2" y1="14.5" x2="31.2" y2="19.3"/>
+<line class="st0" x1="16.8" y1="24.1" x2="16.8" y2="28.9"/>
+<line class="st0" x1="24" y1="24.1" x2="24" y2="28.9"/>
+<line class="st0" x1="31.2" y1="24.1" x2="31.2" y2="28.9"/>
+<line class="st0" x1="24" y1="36.1" x2="24" y2="47.9"/>
+<line class="st0" x1="14.4" y1="4.9" x2="4.8" y2="4.9"/>
+<line class="st0" x1="33.6" y1="4.9" x2="43.2" y2="4.9"/>
+<line class="st0" x1="1" y1="21.7" x2="5.3" y2="21.7"/>
+<line class="st0" x1="1" y1="28.9" x2="5.3" y2="28.9"/>
+<line class="st0" x1="1" y1="36.1" x2="5.3" y2="36.1"/>
+<line class="st0" x1="42.7" y1="21.7" x2="47" y2="21.7"/>
+<line class="st0" x1="42.7" y1="28.9" x2="47" y2="28.9"/>
+<line class="st0" x1="42.7" y1="36.1" x2="47" y2="36.1"/>
+<line class="st0" x1="9.6" y1="46.9" x2="9.6" y2="4.9"/>
+<path class="st0" d="M38.4,14.5H45c1.1,0,2,0.9,2,2v30.4H31.2V36.1H16.8v10.8H1V16.5c0-1.1,0.9-2,2-2h6.6"/>
+</svg>

@@ -1,0 +1,17 @@
+
+<svg class="bill-pay-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+</style>
+<g id="No_transactions_-_large" transform="translate(-8.949 -4.319)">
+	<g id="Group_12364" transform="translate(9.949 5.319)">
+		<path id="Path_9616" class="st0" d="M48.2,46.9v4.9c0,2.7-2.2,4.9-5,4.9c0,0,0,0,0,0h-27c-2.7,0-4.9-2.2-5-4.9c0,0,0,0,0,0l0,0
+			V11.7c0-2.7,2.2-4.9,5-4.9c0,0,0,0,0,0h27c2.7,0,5,2.2,5,4.9l0,0v15.1"/>
+		<line id="Line_512" class="st0" x1="19.8" y1="16.9" x2="39.3" y2="16.9"/>
+		<line id="Line_513" class="st0" x1="19.8" y1="23.5" x2="39.3" y2="23.5"/>
+		<line id="Line_514" class="st0" x1="19.7" y1="30.2" x2="27.9" y2="30.2"/>
+		<path id="Path_9617" class="st0" d="M30.1,41.9l6.6,6.6L53,32.2"/>
+	</g>
+</g>
+</svg>

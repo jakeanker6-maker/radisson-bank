@@ -38,6 +38,10 @@
                         <div class="-truistuser-email">{{ user.email }}</div>
                     </div>
                     <div class="-truistdropdown-divider"></div>
+                    <a href="#" class="-truistdropdown-item" data-action="open-transactions">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        Transactions
+                    </a>
                     <a href="#" class="-truistdropdown-item">
                         <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                         Profile & Settings
@@ -65,15 +69,55 @@
         <!-- Sidebar -->
         <aside class="-truistsidebar" id="-truistsidebar">
             <nav class="-truistsidebar-nav">
-                {% include 'sidebar_nav.html' %}
+                {% if active_view and active_view.startswith('admin') %}
+                    {% include 'admin_sidebar_nav.html' %}
+                {% else %}
+                    {% include 'sidebar_nav.html' %}
+                {% endif %}
             </nav>
         </aside>
 
         <!-- Main Content -->
-        <main class="-truistdashboard-main" id="-truistdashboard-main">
+        <main class="-truistdashboard-main" id="{% if active_view and active_view.startswith('admin') %}-truistadmin-content{% else %}-truistdashboard-main{% endif %}">
             {% block content %}{% endblock %}
         </main>
     </div>
+
+    <!-- Transactions Modal -->
+    <div id="-truisttransactions-modal" class="-truismodal" style="display:none;">
+        <div class="-truistmodal-content -truismodal-large">
+            <div class="-truismodal-header">
+                <h2>Transaction History</h2>
+                <span class="-truistclose" onclick="document.getElementById('-truisttransactions-modal').style.display='none'; document.body.style.overflow='';">&times;</span>
+            </div>
+            <div class="-truistmodal-body" id="-truisttransactions-modal-body">
+                <iframe src="" id="-truisttransactions-iframe" style="width:100%;height:100%;border:none;" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTransactionsModal() {
+            var modal = document.getElementById('-truisttransactions-modal');
+            var iframe = document.getElementById('-truisttransactions-iframe');
+            if (!modal || !iframe) { alert('Modal not found'); return; }
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            iframe.src = '/dashboard/transactions';
+        }
+        function closeTransactionsModal() {
+            var modal = document.getElementById('-truisttransactions-modal');
+            var iframe = document.getElementById('-truisttransactions-iframe');
+            if (modal) { modal.style.display = 'none'; document.body.style.overflow = ''; }
+            if (iframe) iframe.src = '';
+        }
+        document.addEventListener('click', function(e) {
+            if (e.target.id === '-truisttransactions-modal') closeTransactionsModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeTransactionsModal();
+        });
+    </script>
 
     <!-- Application Modal -->
     <div id="-truistapply-modal" class="-truistmodal" style="display:none;">
@@ -89,6 +133,9 @@
     </script>
     <!-- Chart.js for transactions charts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="/static/dashboard.js?v=11"></script>
+    <script src="/static/dashboard.js?v=12"></script>
+    {% if active_view and active_view.startswith('admin') %}
+    <script src="/static/admin-spa.js?v=1"></script>
+    {% endif %}
 </body>
 </html>

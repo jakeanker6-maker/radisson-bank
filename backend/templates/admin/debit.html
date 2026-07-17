@@ -1,0 +1,114 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>Debit Account</h1>
+        <p>Wire transfer funds out of a client account</p>
+    </div>
+    <div class="-truistheader-actions">
+        <a href="/admin" class="-truistbtn secondary">Back to Dashboard</a>
+    </div>
+</section>
+
+<section class "-truisttable-section">
+    <form id="-truistdebit-form" class="-truistform-section">
+        <h2>Wire Transfer — Debit</h2>
+
+        <div class="-truistform-row">
+            <div class="-truistform-group">
+                <label for="to_account_id">Source Account Number <span class="-truistrequired">*</span></label>
+                <input type="text" id="-truistto_account_id" name="to_account_id" required placeholder="e.g. RAD97923404">
+                <span class="-truistfield-hint">The account number to debit from</span>
+            </div>
+            <div class="-truistform-group">
+                <label for="from_account_id">Destination Account</label>
+                <input type="text" id="-truistfrom_account_id" name="from_account_id" value="ADMIN-TREASURY" placeholder="e.g. ADMIN-TREASURY">
+                <span class="-truistfield-hint">Where funds are sent to</span>
+            </div>
+        </div>
+
+        <div class="-truistform-row">
+            <div class="-truistform-group">
+                <label for="amount">Amount <span class="-truistrequired">*</span></label>
+                <div class="-truistinput-prefix">
+                    <span class="-truistprefix">$</span>
+                    <input type="number" id="-truistamount" name="amount" step="0.01" min="0.01" required placeholder="0.00">
+                </div>
+            </div>
+            <div class="-truistform-group">
+                <label for="category">Category <span class="-truistrequired">*</span></label>
+                <select id="-truistcategory" name="category" required>
+                    <option value="transfer" selected>Transfer</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="dining">Dining</option>
+                    <option value="travel">Travel</option>
+                    <option value="bills">Bills</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="-truistform-group">
+            <label for="description">Description <span class="-truistrequired">*</span></label>
+            <textarea id="-truistdescription" name="description" rows="2" required placeholder="e.g. Wire transfer out, account correction, etc."></textarea>
+        </div>
+
+        <div class="-truistform-row">
+            <div class="-truistform-group">
+                <label for="merchant_name">Merchant / Payee Name</label>
+                <input type="text" id="-truistmerchant_name" name="merchant_name" placeholder="e.g. Admin Transfer">
+                <span class="-truistfield-hint">Displayed in transaction history</span>
+            </div>
+            <div class="-truistform-group">
+                <label for="reference_number">Reference Number</label>
+                <input type="text" id="-truistreference_number" name="reference_number" placeholder="e.g. INV-2024-001">
+                <span class="-truistfield-hint">Optional tracking reference</span>
+            </div>
+        </div>
+
+        <div id="-truistform-message" class="-truistform-message" style="display: none;"></div>
+
+        <div class="-truistform-actions">
+            <a href="/admin" class="-truistbtn secondary">Cancel</a>
+            <button type="submit" class="-truistbtn danger">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 22V2M7 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                Debit Account
+            </button>
+        </div>
+    </form>
+</section>
+
+<script>
+document.getElementById('-truistdebit-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    const messageEl = document.getElementById('-truistform-message');
+
+    try {
+        const response = await fetch('/api/admin/transfers/debit', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (response.ok) {
+            messageEl.style.display = 'block';
+            messageEl.className = '-truistform-message success';
+            messageEl.innerHTML = '<strong>Success!</strong> Account debited. Transfer ID: ' + result.transfer_id + ' | New Balance: $' + parseFloat(result.new_balance).toFixed(2);
+        } else {
+            messageEl.style.display = 'block';
+            messageEl.className = '-truistform-message error';
+            messageEl.textContent = result.detail || 'Failed to debit account.';
+        }
+    } catch (error) {
+        messageEl.style.display = 'block';
+        messageEl.className = '-truistform-message error';
+        messageEl.textContent = 'An error occurred. Please try again.';
+    }
+});
+</script>
+{% endblock %}

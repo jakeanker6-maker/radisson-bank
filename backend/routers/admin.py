@@ -87,6 +87,12 @@ async def list_users(
         services = await db.db.enrolled_accounts.find({"user_id": str(user["_id"])}).to_list(length=100)
         enrolled_services = {}
         for svc in services:
+            # Convert ObjectId to string for JSON serialization
+            svc["id"] = str(svc.get("_id", ""))
+            if "_id" in svc:
+                del svc["_id"]
+            if "opened_date" in svc and hasattr(svc["opened_date"], "isoformat"):
+                svc["opened_date"] = svc["opened_date"].isoformat()
             enrolled_services[svc["account_type"]] = svc
         
         user_list.append({
@@ -233,6 +239,71 @@ async def delete_user(user_id: str, admin: dict = Depends(require_admin)):
     return {"message": "User deactivated successfully", "user_id": user_id}
 
 
+@router.put("/users/{user_id}/restrict")
+async def restrict_user(user_id: str, admin: dict = Depends(require_admin)):
+    """Restrict user activity (toggle restrict flag)"""
+    try:
+        user_oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user ID")
+    
+    existing = await db.db.users.find_one({"_id": user_oid})
+    if not existing:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    new_status = not existing.get("is_restricted", False)
+    await db.db.users.update_one(
+        {"_id": user_oid},
+        {"$set": {"is_restricted": new_status, "updated_at": datetime.now(timezone.utc)}}
+    )
+    
+    action = "restricted" if new_status else "unrestricted"
+    return {"message": f"User {action} successfully", "user_id": user_id, "is_restricted": new_status}
+
+
+@router.put("/users/{user_id}/deactivate-login")
+async def deactivate_login(user_id: str, admin: dict = Depends(require_admin)):
+    """Deactivate user login (set is_active=False)"""
+    try:
+        user_oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user ID")
+    
+    existing = await db.db.users.find_one({"_id": user_oid})
+    if not existing:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    await db.db.users.update_one(
+        {"_id": user_oid},
+        {"$set": {"is_active": False, "updated_at": datetime.now(timezone.utc)}}
+    )
+    
+    # Invalidate all sessions
+    await db.db.sessions.delete_many({"user_id": user_id})
+    
+    return {"message": "Login deactivated successfully", "user_id": user_id}
+
+
+@router.put("/users/{user_id}/activate-login")
+async def activate_login(user_id: str, admin: dict = Depends(require_admin)):
+    """Activate user login (set is_active=True)"""
+    try:
+        user_oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user ID")
+    
+    existing = await db.db.users.find_one({"_id": user_oid})
+    if not existing:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    await db.db.users.update_one(
+        {"_id": user_oid},
+        {"$set": {"is_active": True, "updated_at": datetime.now(timezone.utc)}}
+    )
+    
+    return {"message": "Login activated successfully", "user_id": user_id}
+
+
 # ==================== Account Management ====================
 
 @router.get("/accounts")
@@ -257,6 +328,14 @@ async def list_accounts(
     total = await db.db.enrolled_accounts.count_documents(query)
     accounts = await db.db.enrolled_accounts.find(query).skip(skip).limit(limit).to_list(length=limit)
     
+    # Serialize ObjectIds for JSON
+    for acc in accounts:
+        acc["id"] = str(acc.get("_id", ""))
+        if "_id" in acc:
+            del acc["_id"]
+        if "opened_date" in acc and hasattr(acc["opened_date"], "isoformat"):
+            acc["opened_date"] = acc["opened_date"].isoformat()
+    
     return {
         "accounts": accounts,
         "total": total,
@@ -264,24 +343,6 @@ async def list_accounts(
         "limit": limit,
         "pages": (total + limit - 1) // limit
     }
-
-
-@router.put("/accounts/{account_id}/balance")
-async def update_account_balance(
-    account_id: str,
-    new_balance: float,
-    admin: dict = Depends(require_admin)
-):
-    """Update account balance"""
-    result = await db.db.enrolled_accounts.update_one(
-        {"_id": ObjectId(account_id)},
-        {"$set": {"balance": new_balance}}
-    )
-    
-    if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Account not found")
-    
-    return {"message": "Balance updated", "account_id": account_id, "new_balance": new_balance}
 
 
 @router.post("/accounts/{account_id}/transactions/seed")
@@ -406,7 +467,7 @@ async def get_stats(admin: dict = Depends(require_admin)):
     # Account type breakdown
     account_types = await db.db.enrolled_accounts.aggregate([
         {"$group": {"_id": "$account_type", "count": {"$sum": 1}}}
-    ])
+    ]).to_list(length=50)
     account_type_breakdown = {doc["_id"]: doc["count"] for doc in account_types}
     
     # Transaction stats

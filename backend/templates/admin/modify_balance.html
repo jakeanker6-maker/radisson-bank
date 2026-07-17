@@ -1,0 +1,69 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<!-- Modify Balance Header -->
+<section class="-truistpage-header">
+    <div class="-truistheader-text">
+        <h1>Modify Account Balance</h1>
+        <p>Directly set an account balance</p>
+    </div>
+    <div class="-truistheader-actions">
+        <a href="/admin/accounts" class="-truistbtn secondary">Back to Accounts</a>
+    </div>
+</section>
+
+<!-- Modify Balance Form -->
+<section class="-truisttable-section">
+    <form id="-truistmodify-balance-form" class="-truistform-section">
+        <div class="-truistform-group">
+            <label for="account_id">Account ID</label>
+            <input type="text" id="-truistaccount_id" name="account_id" required placeholder="Enter account ID">
+        </div>
+        <div class="-truistform-group">
+            <label for="new_balance">New Balance</label>
+            <input type="number" id="-truistnew_balance" name="new_balance" step="0.01" required placeholder="Enter new balance">
+        </div>
+        <div class="-truistform-group">
+            <label for="reason">Reason</label>
+            <textarea id="-truistreason" name="reason" rows="3" placeholder="Enter reason for balance modification"></textarea>
+        </div>
+        <div id="-truistform-message" class="-truistform-message" style="display: none;"></div>
+        <div class="-truistform-actions">
+            <a href="/admin/accounts" class="-truistbtn secondary">Cancel</a>
+            <button type="submit" class="-truistbtn primary">Update Balance</button>
+        </div>
+    </form>
+</section>
+
+<script>
+document.getElementById('-truistmodify-balance-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    const accountId = data.account_id;
+    const messageEl = document.getElementById('-truistform-message');
+
+    try {
+        const response = await fetch(`/api/admin/accounts/${accountId}/balance`, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ new_balance: parseFloat(data.new_balance), reason: data.reason })
+        });
+        const result = await response.json();
+        if (response.ok) {
+            messageEl.style.display = 'block';
+            messageEl.className = '-truistform-message success';
+            messageEl.textContent = 'Balance updated. Old: $' + parseFloat(result.old_balance).toFixed(2) + ' → New: $' + parseFloat(result.new_balance).toFixed(2);
+        } else {
+            messageEl.style.display = 'block';
+            messageEl.className = '-truistform-message error';
+            messageEl.textContent = result.detail || 'Failed to update balance.';
+        }
+    } catch (error) {
+        messageEl.style.display = 'block';
+        messageEl.className = '-truistform-message error';
+        messageEl.textContent = 'An error occurred. Please try again.';
+    }
+});
+</script>
+{% endblock %}

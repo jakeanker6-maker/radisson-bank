@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="57.952" height="52" viewBox="0 0 57.952 52">
+  <g id="Group_16773" data-name="Group 16773" transform="translate(-905.446 -1402.856)">
+    <rect id="Rectangle_5027" data-name="Rectangle 5027" width="55.952" height="19.858" rx="2.66" transform="translate(906.446 1423.756)" fill="none" stroke="#2d1a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path id="Path_12073" data-name="Path 12073" d="M1021.9,1425.756H975.946l7.449-19.9h31.054l5.308,14.179" transform="translate(-64.5 -2)" fill="none" stroke="#2d1a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <g id="Group_16774" data-name="Group 16774" transform="translate(-0.5)">
+      <path id="Rectangle_5030" data-name="Rectangle 5030" d="M0,0H8A0,0,0,0,1,8,0V6.241a4,4,0,0,1-4,4H4a4,4,0,0,1-4-4V0A0,0,0,0,1,0,0Z" transform="translate(948.26 1443.614)" fill="none" stroke="#2d1a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Rectangle_5031" data-name="Rectangle 5031" d="M0,0H8A0,0,0,0,1,8,0V6.241a4,4,0,0,1-4,4H4a4,4,0,0,1-4-4V0A0,0,0,0,1,0,0Z" transform="translate(913.446 1443.614)" fill="none" stroke="#2d1a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <circle id="Ellipse_605" data-name="Ellipse 605" cx="3.5" cy="3.5" r="3.5" transform="translate(914.446 1429.916)" fill="none" stroke="#2d1a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <circle id="Ellipse_606" data-name="Ellipse 606" cx="3.5" cy="3.5" r="3.5" transform="translate(948.26 1429.916)" fill="none" stroke="#2d1a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg class="closer-look-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+	.st1{fill:none;stroke:#2E1A47;stroke-width:1.9997;stroke-linecap:round;stroke-miterlimit:3.9993;}
+	.st2{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;}
+</style>
+<g id="Group_16723" transform="translate(-5.232 2.889)">
+	<g id="Group_16276" transform="translate(3.327 5.348)">
+		<g id="Group_14576">
+			<line id="Line_2283" class="st0" x1="11.9" y1="47.2" x2="24.1" y2="34.4"/>
+			<path id="Path_11982" class="st1" d="M57.3,23.5c0.1-0.6,0.1-1.2,0.2-1.8c0.3-10.7-8-19.6-18.7-20s-19.6,8-20,18.7
+				c-0.3,10.7,8,19.6,18.7,20c7.5,0.2,14.4-3.8,17.8-10.5c0.2-0.4,0.4-0.7,0.5-1.1"/>
+		</g>
+		<g id="Group_16275" transform="translate(16.362 11.675)">
+			<rect id="Rectangle_3720" x="8.6" y="8.8" class="st2" width="5.7" height="7.9"/>
+			<rect id="Rectangle_3721" x="17.3" y="3.9" class="st2" width="5.7" height="12.8"/>
+			<rect id="Rectangle_3722" x="26" y="1.7" class="st2" width="5.7" height="15.1"/>
+		</g>
+	</g>
+</g>
+</svg>

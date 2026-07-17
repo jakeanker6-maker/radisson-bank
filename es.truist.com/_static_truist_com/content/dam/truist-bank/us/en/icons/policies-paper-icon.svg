@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="49.411" height="52.099" viewBox="0 0 49.411 52.099">
+  <g id="Group_15645" data-name="Group 15645" transform="translate(-1576.201 -459.191)">
+    <g id="Group_15637" data-name="Group 15637" transform="translate(1577.201 464.223)">
+      <g id="Group_15635" data-name="Group 15635" transform="translate(37.689 12.221)">
+        <path id="Path_12013" data-name="Path 12013" d="M1579.378,473.592" transform="translate(-1579.378 -473.592)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="1"/>
+      </g>
+      <g id="Group_15636" data-name="Group 15636">
+        <path id="Path_12015" data-name="Path 12015" d="M1583.955,476.806" transform="translate(-1535.544 -461.327)" fill="#fff" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+        <path id="Path_12016" data-name="Path 12016" d="M1565.209,461.872h-6.554a3.366,3.366,0,0,0-3.453,3.271v39.525a3.365,3.365,0,0,0,3.453,3.271h28.788a3.73,3.73,0,0,0,2.519-1.033" transform="translate(-1555.201 -461.872)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="Group_15644" data-name="Group 15644" transform="matrix(0.995, 0.105, -0.105, 0.995, 1587.815, 460.29)">
+      <path id="Path_12017" data-name="Path 12017" d="M0,0" transform="translate(31.873 18.006)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="1"/>
+      <path id="Path_12018" data-name="Path 12018" d="M33.595,6.847v-3.6A3.25,3.25,0,0,0,30.345,0H3.25A3.25,3.25,0,0,0,0,3.251V42.528a3.249,3.249,0,0,0,3.25,3.25h27.1a3.25,3.25,0,0,0,3.25-3.25V13.217" transform="translate(0 0)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+      <g id="Group_15639" data-name="Group 15639" transform="translate(6.135 8.491)">
+        <g id="Group_15638" data-name="Group 15638" transform="translate(13.116 1.104)">
+          <line id="Line_2243" data-name="Line 2243" x2="7.526" transform="translate(0 0)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+          <line id="Line_2244" data-name="Line 2244" x2="7.526" transform="translate(0 4.612)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+        </g>
+        <rect id="Rectangle_5014" data-name="Rectangle 5014" width="6.821" height="6.821" rx="0.496" transform="translate(0 0)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+      </g>
+      <g id="Group_15641" data-name="Group 15641" transform="translate(6.135 25.115)">
+        <g id="Group_15640" data-name="Group 15640">
+          <line id="Line_2245" data-name="Line 2245" x2="20.642" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+        </g>
+      </g>
+      <g id="Group_15643" data-name="Group 15643" transform="translate(6.135 30.334)">
+        <g id="Group_15642" data-name="Group 15642" transform="translate(0 0)">
+          <line id="Line_2246" data-name="Line 2246" x2="20.642" transform="translate(0 0)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+          <line id="Line_2247" data-name="Line 2247" x2="17.269" transform="translate(0 6.313)" fill="none" stroke="#2e1a47" stroke-linecap="round" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

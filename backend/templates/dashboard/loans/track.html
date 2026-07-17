@@ -1,0 +1,64 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="-truistview-header">
+    <h1>Track Your Loans</h1>
+    <p class="-truistview-description">View your active loans, payment schedules, and pending applications.</p>
+</div>
+
+<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;">Active Loans</h2>
+<div class="-truistactive-loans-grid" id="active-loans-grid">
+    <p style="color:#9ca3af;">Loading...</p>
+</div>
+
+<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;margin-top:32px;">Pending Applications</h2>
+<div id="pending-applications">
+    <p style="color:#9ca3af;">Loading...</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    var servicesResult = await apiCall('/api/services/my-services', 'GET');
+    var loansGrid = document.getElementById('active-loans-grid');
+
+    if (servicesResult.ok) {
+        var loans = servicesResult.data.loans || [];
+        if (loans.length === 0) {
+            loansGrid.innerHTML = '<p style="color:#9ca3af;padding:24px;">No active loans. <a href="/dashboard/loans/request">Apply for a loan</a></p>';
+        } else {
+            loansGrid.innerHTML = loans.map(function(loan) {
+                var paidPct = loan.original_amount > 0 ? ((1 - loan.current_balance / loan.original_amount) * 100).toFixed(0) : 0;
+                return '<div class="-truistloan-card">' +
+                    '<div class="-truistloan-card-header"><h3>' + loan.type + '</h3><span class="-truiststatus-badge -truiststatus-completed">Active</span></div>' +
+                    '<div class="-truistloan-detail-row"><span class="-truistloan-detail-label">Original Amount</span><span class="-truistloan-detail-value">$' + loan.original_amount.toLocaleString(undefined, {minimumFractionDigits:2}) + '</span></div>' +
+                    '<div class="-truistloan-detail-row"><span class="-truistloan-detail-label">Current Balance</span><span class="-truistloan-detail-value">$' + loan.current_balance.toLocaleString(undefined, {minimumFractionDigits:2}) + '</span></div>' +
+                    '<div class="-truistloan-detail-row"><span class="-truistloan-detail-label">Monthly Payment</span><span class="-truistloan-detail-value">$' + loan.monthly_payment.toLocaleString(undefined, {minimumFractionDigits:2}) + '</span></div>' +
+                    '<div class="-truistloan-detail-row"><span class="-truistloan-detail-label">APR</span><span class="-truistloan-detail-value">' + loan.apr + '%</span></div>' +
+                    '<div class="-truistloan-detail-row"><span class="-truistloan-detail-label">Term</span><span class="-truistloan-detail-value">' + loan.term_months + ' months</span></div>' +
+                    '<div class="-truistloan-progress">' +
+                        '<div class="-truistloan-progress-bar"><div class="-truistloan-progress-fill" style="width:' + paidPct + '%"></div></div>' +
+                        '<div class="-truistloan-progress-text"><span>' + paidPct + '% paid off</span><span>$' + loan.current_balance.toLocaleString(undefined, {minimumFractionDigits:2}) + ' remaining</span></div>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+    }
+
+    var appsResult = await apiCall('/api/enroll/applications', 'GET');
+    var appsDiv = document.getElementById('pending-applications');
+
+    if (appsResult.ok) {
+        var apps = appsResult.data.applications || [];
+        if (apps.length === 0) {
+            appsDiv.innerHTML = '<p style="color:#9ca3af;padding:24px;">No pending applications.</p>';
+        } else {
+            appsDiv.innerHTML = '<table class="-truisthistory-table"><thead><tr><th>Application ID</th><th>Type</th><th>Submitted</th><th>Status</th></tr></thead><tbody>' +
+                apps.map(function(app) {
+                    return '<tr><td>' + app.id + '</td><td>' + app.service_type + '</td><td>' + new Date(app.submitted_date).toLocaleDateString() + '</td><td><span class="-truiststatus-badge -truiststatus-' + (app.status === 'approved' ? 'completed' : app.status === 'pending_review' ? 'pending' : 'processing') + '">' + app.status + '</span></td></tr>';
+                }).join('') +
+            '</tbody></table>';
+        }
+    }
+});
+</script>
+{% endblock %}

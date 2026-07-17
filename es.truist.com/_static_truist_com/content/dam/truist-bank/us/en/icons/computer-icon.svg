@@ -1,0 +1,22 @@
+
+<svg class="computer-icon-65" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65" height="65" x="0px" y="0px"
+	 viewBox="0 0 65 65">
+<style type="text/css">
+	.st0{fill:none;}
+	.st1{fill:none;stroke:#2E1A47;stroke-width:2;}
+	.st2{fill:none;stroke:#2E1A47;stroke-width:2;stroke-linecap:round;}
+</style>
+<g id="Group_11343" transform="translate(-81.905 -96.486)">
+	<g id="Rectangle_1104">
+		<path id="Path_12053" class="st0" d="M91,111.5h47c1,0,1.7,0.8,1.7,1.7l0,0v31.4H89.3v-31.4C89.3,112.3,90,111.5,91,111.5
+			C91,111.5,91,111.5,91,111.5z"/>
+		<path id="Rectangle_3756" class="st1" d="M91,112.4h47c0.5,0,0.9,0.4,0.9,0.9v29.6c0,0.5-0.4,0.9-0.9,0.9H91
+			c-0.5,0-0.9-0.4-0.9-0.9v-29.6C90.1,112.7,90.5,112.4,91,112.4z"/>
+	</g>
+	<line id="Line_318" class="st2" x1="83.2" y1="147.2" x2="145.9" y2="147.2"/>
+	<g id="Rectangle_1105">
+		<rect id="Rectangle_3757" x="92.8" y="115" class="st0" width="43.6" height="26.1"/>
+		<rect id="Rectangle_3758" x="93.6" y="115.8" class="st1" width="41.8" height="24.4"/>
+	</g>
+</g>
+</svg>
